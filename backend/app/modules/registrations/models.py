@@ -10,7 +10,7 @@ from sqlalchemy import (
     Uuid,
     text,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, validates
 
 from app.core.database import Base, TimestampMixin
 
@@ -23,6 +23,10 @@ class Registration(TimestampMixin, Base):
     name: Mapped[str] = mapped_column(nullable=False)
     email: Mapped[str] = mapped_column(nullable=False, unique=True)
     contact: Mapped[str] = mapped_column(nullable=False)
+
+    @validates("email")
+    def normalize_email(self, _key: str, email: str) -> str:
+        return email.strip().lower()
 
 
 class RegistrationType(str, Enum):
