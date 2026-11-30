@@ -12,7 +12,7 @@ export default function Advantage({
 }: AdvantageProps) {
   return (
     <div
-    className="group flex flex-col w-53.75 h-[209.81px] 
+    className="group flex flex-col justify-start w-53.75 h-[209.81px] 
      relative top-5 left-5 rounded-2xl
      border-[3px] border-[#0B2E6B]
      pt-5 pr-5 pb-[2.519rem] pl-5 gap-[3.5px]

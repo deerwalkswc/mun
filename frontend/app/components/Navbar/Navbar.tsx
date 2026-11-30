@@ -5,7 +5,7 @@ import NavbarButton from "./NavbarButton";
 
 function Navbar() {
   return (
-    <header className="w-full h-20 bg-[#020E2A]/34 flex justify-between items-center px-16 py-4 fixed">
+    <div className="w-full h-20 bg-[#020E2A]/34 flex justify-between items-center px-16 py-4 fixed">
       <div>
         <MUNLogo />
       </div>
@@ -17,7 +17,7 @@ function Navbar() {
         </nav>
         <NavbarButton />
       </div>
-    </header>
+    </div>
   );
 }
 
