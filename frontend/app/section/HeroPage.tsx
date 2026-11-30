@@ -3,6 +3,7 @@ import DateAddress from '../components/hero/DateAddress'
 import HeadersTitle from '../components/hero/HeaderTitle'
 import Quote from '../components/hero/Quote'
 import Diplomat from '../components/hero/Diplomat'
+import HeroRegisterButton from '../components/hero/HeroRegisterButton'
 
 function HeroPage() {
   return (
@@ -12,6 +13,7 @@ function HeroPage() {
   <Diplomat />
   <Quote />
   <DateAddress />
+  <HeroRegisterButton />
 </div>
   )
 }
