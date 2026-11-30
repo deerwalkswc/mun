@@ -4,16 +4,18 @@ import HeadersTitle from '../components/hero/HeaderTitle'
 import Quote from '../components/hero/Quote'
 import Diplomat from '../components/hero/Diplomat'
 import HeroRegisterButton from '../components/hero/HeroRegisterButton'
+import TimeDeadline from '../components/hero/TimeDeadline'
 
 function HeroPage() {
   return (
     <div
-  className="w-auto h-[751px]  justify-center items-center flex flex-col">
-  <HeadersTitle />
+  className="w-auto h-[751px]  justify-center items-center flex flex-col bg-[url('/images/hero.svg')] bg-no-repeat bg-cover bg-center">
   <Diplomat />
+  <HeadersTitle />
   <Quote />
   <DateAddress />
-  <HeroRegisterButton />
+  <TimeDeadline />
+
 </div>
   )
 }
