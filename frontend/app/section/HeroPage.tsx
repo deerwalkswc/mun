@@ -9,7 +9,7 @@ import TimeDeadline from '../components/hero/TimeDeadline'
 function HeroPage() {
   return (
     <div
-  className="w-auto h-[751px]  justify-center items-center flex flex-col bg-[url('/images/hero.svg')] bg-no-repeat bg-cover bg-center">
+  className="w-auto h-[751px]  justify-center items-center flex font-generalsans flex-col bg-[url('/images/hero.svg')] bg-no-repeat bg-cover bg-center">
   <Diplomat />
   <HeadersTitle />
   <Quote />
