@@ -7,3 +7,10 @@ export default function Home() {
     </div>
   );
 }
+export default function organizers(){
+  return (
+    <div>
+      <MainPage />
+    </div>
+  );
+}
