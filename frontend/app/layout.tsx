@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
+import Footer from "./components/Footer/Footer";  
 
 export const metadata: Metadata = {
   title: "MUN 4.0",
@@ -13,8 +14,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`h-full antialiased`}
     >
-      <Navbar/>
+     // <Navbar/>//
       <body className="min-h-full flex flex-col">{children}</body>
+      <Footer/>
     </html>
   );
 }
