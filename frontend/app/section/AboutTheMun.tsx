@@ -1,13 +1,13 @@
 import React from 'react'
-import InfoCards from '../components/AboutPage/InfoCards'
 import Image from 'next/image'
+import About2 from '../components/AboutPage/InfoCards'
 
 function AboutTheMun() {
   return (
   
       <div
-      className="justify-center items-center flex font-generalsans flex-col bg-[url('/images/about.svg')] bg-no-repeat bg-contain bg-center">
-        <InfoCards />
+      className="justify-center items-center flex font-generalsans flex-col bg-[url('/images/about.svg')] bg-no-repeat bg-cover bg-top ">
+        <About2 />
       </div>
   )
 }
