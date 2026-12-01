@@ -1,5 +1,1 @@
-import MainPage from "./organizers";
-
-export default function Page() {
-  return <MainPage />;
-}
+export { default } from "./OrganizerPage";

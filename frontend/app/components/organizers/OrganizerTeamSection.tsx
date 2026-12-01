@@ -1,4 +1,4 @@
-import type { TeamSectionConfig } from "./teamSections";
+import type { TeamSectionConfig } from "./OrganizerTeamData";
 import MemberCard from "./OrganizerMemberCard";
 
 export default function TeamSection({
@@ -11,63 +11,35 @@ export default function TeamSection({
 
   return (
     <section
-      className={`organizer-team-section${variantClass}`}
+      className={`mb-11 pb-12${variantClass}`}
       aria-labelledby={`${section.id}-title`}
     >
-      <div className="organizer-section-heading">
-        <p className="organizer-eyebrow">
-          <span aria-hidden="true" />
+      <div className="mb-8 border-b border-[rgb(35_108_174_/_22%)] pb-6">
+        <p className="mt-0 mb-[0.45rem] flex items-center gap-[0.55rem] text-[0.625rem] leading-[1.4] font-bold tracking-[0.12rem] text-[#176fc4]">
+          <span className="h-[0.12rem] w-[0.9rem] bg-[#3296e2]" aria-hidden="true" />
           {section.eyebrow}
         </p>
-        <h2 id={`${section.id}-title`}>{section.title}</h2>
+        <h2
+          className="m-0 text-[2rem] leading-[1.2] font-bold tracking-[-0.045rem] text-[#103a79] max-[56rem]:text-[1.75rem] max-[42rem]:text-[1.5rem] max-[24rem]:text-[1.25rem]"
+          id={`${section.id}-title`}
+        >
+          {section.title}
+        </h2>
       </div>
 
-      <div className="organizer-team-grid">
+      <div className="grid grid-cols-4 items-stretch gap-6 max-[56rem]:grid-cols-3 max-[42rem]:grid-cols-2 max-[42rem]:gap-3 max-[24rem]:grid-cols-1">
         {section.members.map((member) => (
-          <MemberCard key={member.id} member={member} />
+          <MemberCard
+            key={member.id}
+            member={member}
+            showRolePill={section.variant === "secretariat"}
+            singleLineName={
+              section.id === "department-leads" &&
+              member.id === "abiral-shrestha-pr"
+            }
+          />
         ))}
       </div>
-      <style>{`
-        .organizer-team-section {
-          margin-bottom: 2.75rem; padding-bottom: 3rem;
-          border-bottom: 1px solid rgb(35 108 174 / 22%);
-        }
-        .organizer-section-heading { margin-bottom: 1.5rem; }
-        .organizer-eyebrow {
-          display: flex; align-items: center; gap: 0.55rem;
-          margin: 0 0 0.45rem;
-          color: #176fc4;
-          font-size: 0.625rem; font-weight: 700;
-          letter-spacing: 0.12rem; line-height: 1.4;
-        }
-        .organizer-eyebrow span {
-          width: 0.9rem; height: 0.12rem;
-          background: #3296e2;
-        }
-        .organizer-section-heading h2 {
-          margin: 0;
-          color: #103a79;
-          font-size: 2rem; font-weight: 700;
-          letter-spacing: -0.045rem; line-height: 1.2;
-        }
-        .organizer-team-grid {
-          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-          align-items: stretch;
-          gap: 1.5rem;
-        }
-        @media (max-width: 56rem) {
-          .organizer-section-heading h2 { font-size: 1.75rem; }
-          .organizer-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-        @media (max-width: 42rem) {
-          .organizer-section-heading h2 { font-size: 1.5rem; }
-          .organizer-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-        }
-        @media (max-width: 24rem) {
-          .organizer-section-heading h2 { font-size: 1.25rem; }
-          .organizer-team-grid { grid-template-columns: 1fr; }
-        }
-      `}</style>
     </section>
   );
 }

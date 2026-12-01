@@ -4,8 +4,8 @@ export type TeamMember = {
   role: string;
   portrait: string;
   description?: string;
+  linkedin?: string;
 };
-
 export type TeamSectionConfig = {
   id: string;
   eyebrow: string;

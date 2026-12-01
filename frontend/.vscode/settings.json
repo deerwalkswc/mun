@@ -3,7 +3,7 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
-    "page.tsx": "MainPage.tsx, types.ts, README.md",
-    "Navbar.tsx": "NavbarButton.tsx, OrganizerHero.tsx, OrganizerMemberCard.tsx, OrganizerTeamSection.tsx"
+    "OrganizerPage.tsx": "OrganizerHero.tsx, OrganizerMemberCard.tsx, OrganizerTeamSection.tsx, OrganizerTeamData.ts",
+    "Navbar.tsx": "NavbarButton.tsx"
   }
 }
