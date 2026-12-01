@@ -7,7 +7,9 @@ import PhoneIcon from "@/app/assets/icons/phone";
 function DiplomaticCommunications() {
   return (
     <section>
-      <h2 className="text-[12px] font-bold tracking-[0.12em] text-[#4FC3F7]">
+      <h2 className="text-[12px] font-bold tracking-[0.12rem]  
+      border-b-[1px] pb-[8px] 
+      border-[#4FC3F7]/20 text-[#4FC3F7]">
         DIPLOMATIC COMMUNICATIONS
       </h2>
       <address className="mt-4 flex flex-col gap-3 not-italic text-[13px] text-[#D7EAFE]">
