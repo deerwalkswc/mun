@@ -11,12 +11,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+<<<<<<< HEAD
     <html lang="en" className={`h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Navbar />
         {children}
         <Footer />
       </body>
+=======
+    <html
+      lang="en"
+      className={`h-full antialiased`}
+    >
+      {/* <Navbar /> */}
+      <body className="min-h-full flex flex-col">{children}</body>
+>>>>>>> 7af1d3b (feat: implement committee and agenda sections with dynamic card rendering (work in progress))
     </html>
   );
 }

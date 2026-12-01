@@ -7,8 +7,8 @@ import Sponsors from "./section/Sponsors";
 function MainPage() {
   return (
     <>
-      <HeroPage />
-      <AboutTheMun />
+      {/* <HeroPage />
+      <AboutTheMun /> */}
       <CommitteAgenda />
       <Sponsors />
     </>
