@@ -1,4 +1,3 @@
-
 import type { TeamMember } from "./OrganizerTeamData";
 
 export default function MemberCard({

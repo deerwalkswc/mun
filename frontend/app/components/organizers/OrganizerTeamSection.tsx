@@ -34,8 +34,11 @@ export default function TeamSection({
             member={member}
             showRolePill={section.variant === "secretariat"}
             singleLineName={
-              section.id === "department-leads" &&
-              member.id === "abiral-shrestha-pr"
+              (section.id === "department-leads" &&
+                member.id === "abiral-shrestha-pr") ||
+              (section.id === "secretariat" &&
+                (member.id === "sitashma-parajuli" ||
+                  member.id === "abiral-shrestha-executive"))
             }
           />
         ))}
