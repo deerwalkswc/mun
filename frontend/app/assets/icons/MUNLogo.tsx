@@ -1,12 +1,12 @@
 import React from "react";
 
-interface PropsType{
-    width?: number;
-    height?: number;
-    className?: string;
+interface PropsType {
+  width?: number;
+  height?: number;
+  className?: string;
 }
 
-function MUNLogo({width=61, height=55, className=""} : PropsType) {
+function MUNLogo({ width = 61, height = 55, className = "" }: PropsType) {
   return (
     <svg
       width={width}

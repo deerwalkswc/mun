@@ -3,11 +3,11 @@ import React from "react";
 const HeaderTitle = () => {
   return (
     <div
-      className="w-[50.5rem] h-auto mx-[57px]  
-    text-weight-[700] text-[80px] 
+      className="w-auto h-auto  text-[40px] md:text-[70px] 
     letter-spacing-[-1.5px] 
-    text-white flex items-center 
-    justify-center gap-[1rem] font-bold font-generalsans"
+    text-white items-center 
+    justify-center font-bold font-generalsans flex flex-col gap-0
+    md:flex-row md:gap-[1rem] text-center md:text-left"
     >
       <p>DEERWALK</p>
       <p
