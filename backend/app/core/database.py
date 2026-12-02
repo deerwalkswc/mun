@@ -33,6 +33,7 @@ def get_db():
     finally:
         db.close()
 
+
 class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False

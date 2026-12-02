@@ -29,6 +29,7 @@ class Position(TimestampMixin, Base):
         secondary="committee_positions", back_populates="positions"
     )
 
+
 class CommitteePosition(Base):
     __tablename__ = "committee_positions"
 
