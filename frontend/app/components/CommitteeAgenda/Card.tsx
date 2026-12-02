@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Committee } from "./committees";
 
 type CardProps = {
@@ -7,7 +8,6 @@ type CardProps = {
 };
 
 export default function Card({ committee, isSelected, onSelect }: CardProps) {
-  const { Logo } = committee;
   return (
     <button
       type="button"
@@ -18,8 +18,13 @@ export default function Card({ committee, isSelected, onSelect }: CardProps) {
         : "bg-white/55 hover:-translate-y-1.5 hover:bg-white/75 hover:shadow-xl active:scale-95"
         }`}
     >
-      <Logo
-        className={`h-24 w-24 transition-colors duration-300 ${isSelected ? "text-white/40" : "text-[#1e63d6]"
+      <Image
+        src={committee.logo}
+        alt={`${committee.name} logo`}
+        width={112}
+        height={112}
+        unoptimized
+        className={`h-24 w-24 object-contain transition-all duration-300 ${isSelected ? "opacity-50 grayscale" : ""
           }`}
       />
       <span

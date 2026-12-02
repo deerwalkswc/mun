@@ -1,5 +1,5 @@
-import type { ComponentType, SVGProps } from "react";
-import CommitteeIcon from "../../assets/icons/CommitteeIcon";
+import type { StaticImageData } from "next/image";
+import ecofinLogo from "../../assets/icons/ecofin.svg";
 
 export type Committee = {
     id: string;
@@ -8,7 +8,7 @@ export type Committee = {
     level: string;
     agenda: string;
     description: string;
-    Logo: ComponentType<SVGProps<SVGSVGElement>>;
+    logo: StaticImageData;
 };
 
 export const committees: Committee[] = [
@@ -20,7 +20,7 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
     {
         id: "ecofin",
@@ -30,7 +30,7 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
     {
         id: "ecofin",
@@ -40,7 +40,7 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
     {
         id: "ecofin",
@@ -50,7 +50,7 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
     {
         id: "ecofin",
@@ -60,7 +60,7 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
     {
         id: "ecofin",
@@ -70,7 +70,7 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
     {
         id: "ecofin",
@@ -80,7 +80,7 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
     {
         id: "ecofin",
@@ -90,6 +90,8 @@ export const committees: Committee[] = [
         agenda: "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
         description:
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-        Logo: CommitteeIcon,
+        logo: ecofinLogo,
     },
+    // Next committee: add its SVG to assets/icons/, import it above,
+    // copy the object, change the text, set logo to the new import.
 ];
