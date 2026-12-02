@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Committee } from "./committees";
+import { playfair } from "./fonts";
 
 type CardProps = {
   committee: Committee;
@@ -28,7 +29,7 @@ export default function Card({ committee, isSelected, onSelect }: CardProps) {
           }`}
       />
       <span
-        className={`text-lg font-bold tracking-wide transition-colors duration-300 ${isSelected ? "text-white/60" : "text-[#0b2e6b]"
+        className={`${playfair.className} text-lg font-bold tracking-wide transition-colors duration-300 ${isSelected ? "text-white/60" : "text-[#0b2e6b]"
           }`}
       >
         {committee.name}

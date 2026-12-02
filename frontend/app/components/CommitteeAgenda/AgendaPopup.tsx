@@ -1,5 +1,6 @@
 import type { Committee } from "./committees";
 import Image from "next/image";
+import { playfair } from "./fonts";
 
 type AgendaPopupProps = {
     committee: Committee | null;
@@ -33,7 +34,7 @@ export default function AgendaPopup({ committee, isOpen, onClose }: AgendaPopupP
                         className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 object-contain opacity-15"
                     />
                     <div className="flex items-start justify-between gap-4">
-                        <h3 className="text-3xl font-bold">{committee.name}</h3>
+                        <h3 className={`${playfair.className} text-3xl font-bold`}>{committee.name}</h3>
                         <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#1e63d6]">
                             {committee.level}
                         </span>
