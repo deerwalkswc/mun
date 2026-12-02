@@ -2,7 +2,6 @@ import MainCard from "../components/CommitteeAgenda/MainCard";
 import Image from "next/image";
 import releaseIcon from "../assets/icons/verified.svg";
 
-// Put the designer's image at frontend/public/images/committee-bg.jpg
 const BG_IMAGE = "/images/CommitteeBG.svg";
 
 export default function CommitteAgenda() {
@@ -27,7 +26,7 @@ export default function CommitteAgenda() {
               Committees &amp; Agendas
             </h2>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-linear-to-b from-[#023D95] to-[#011D5A] px-4 py-2 text-ss font-medium text-white">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-[#0b2e6b] px-4 py-2 text-xs font-medium text-white">
             <Image src={releaseIcon} alt="" width={16} height={16} unoptimized className="h-4 w-4" />
             Background Guides Release: Dec 15, 2026
           </span>
