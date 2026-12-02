@@ -4,10 +4,10 @@ const Diplomat = () => {
   return (
     <div
       className=" w-[19rem] h-[1.5rem] lg:w-[25rem] lg:h-[2rem] bottom-[24px] flex items-center justify-center flex bg-white rounded-full 
-    font-bold font-[700] text-[11.5px]  gap-[10px]"
+    font-bold font-[700]]  gap-[10px]"
     >
       <span className="h-2 w-2 shrink-0 rounded-full bg-[#FCD34D]"></span>
-      <p className="tracking-[2px] md:tracking-[2.3px] text-[#1E63D6] text-[8px] font-bold">
+      <p className="tracking-[2px] md:tracking-[2.3px] text-[#1E63D6] text-[8px] md:text-[11.5px] font-bold">
         FOURTH DIPLOMATIC EDITION . KATHMANDU
       </p>
     </div>
