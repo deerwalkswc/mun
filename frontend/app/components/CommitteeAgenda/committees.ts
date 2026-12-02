@@ -13,7 +13,7 @@ export type Committee = {
 
 export const committees: Committee[] = [
     {
-        id: "ecofin",
+        id: "ecofin-1",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -23,7 +23,7 @@ export const committees: Committee[] = [
         logo: ecofinLogo,
     },
     {
-        id: "ecofin",
+        id: "ecofin-2",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -33,7 +33,7 @@ export const committees: Committee[] = [
         logo: ecofinLogo,
     },
     {
-        id: "ecofin",
+        id: "ecofin-3",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -43,7 +43,7 @@ export const committees: Committee[] = [
         logo: ecofinLogo,
     },
     {
-        id: "ecofin",
+        id: "ecofin-4",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -53,7 +53,7 @@ export const committees: Committee[] = [
         logo: ecofinLogo,
     },
     {
-        id: "ecofin",
+        id: "ecofin-5",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -63,7 +63,7 @@ export const committees: Committee[] = [
         logo: ecofinLogo,
     },
     {
-        id: "ecofin",
+        id: "ecofin-6",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -73,7 +73,7 @@ export const committees: Committee[] = [
         logo: ecofinLogo,
     },
     {
-        id: "ecofin",
+        id: "ecofin-7",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -83,7 +83,7 @@ export const committees: Committee[] = [
         logo: ecofinLogo,
     },
     {
-        id: "ecofin",
+        id: "ecofin-8",
         name: "ECOFIN",
         fullName: "Economic & Financial Committee",
         level: "Beginner / Intermediate",
@@ -92,6 +92,4 @@ export const committees: Committee[] = [
             "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
         logo: ecofinLogo,
     },
-    // Next committee: add its SVG to assets/icons/, import it above,
-    // copy the object, change the text, set logo to the new import.
 ];
