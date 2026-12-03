@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from sqlalchemy import DateTime, MetaData, create_engine, func
+from sqlalchemy import URL, DateTime, MetaData, create_engine, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker, Session
 from app.core.config import get_settings
 
@@ -20,8 +20,16 @@ class Base(DeclarativeBase):
 
 settings = get_settings()
 
-database_url = settings.database_url
-engine = create_engine(database_url, connect_args={"check_same_thread": False})
+database_url = URL.create(
+        drivername="postgresql+psycopg",
+        username=settings.postgres_user,
+        password=settings.postgres_password,
+        database=settings.postgres_db,
+        host=settings.postgres_host,
+        port=settings.postgres_port
+        )
+
+engine = create_engine(database_url)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
