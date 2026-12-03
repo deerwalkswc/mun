@@ -10,23 +10,9 @@ from sqlalchemy import (
     Uuid,
     text,
 )
-from sqlalchemy.orm import Mapped, mapped_column, validates
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from app.core.database import Base, TimestampMixin
-
-
-class Registration(TimestampMixin, Base):
-    __tablename__ = "registrations"
-    id: Mapped[UUID] = mapped_column(
-        Uuid, primary_key=True, server_default=text("gen_random_uuid()")
-    )
-    name: Mapped[str] = mapped_column(nullable=False)
-    email: Mapped[str] = mapped_column(nullable=False, unique=True)
-    contact: Mapped[str] = mapped_column(nullable=False)
-
-    @validates("email")
-    def normalize_email(self, _key: str, email: str) -> str:
-        return email.strip().lower()
 
 
 class RegistrationType(str, Enum):
@@ -35,28 +21,10 @@ class RegistrationType(str, Enum):
 
 class DelegateDetail(TimestampMixin, Base):
     __tablename__ = "delegate_details"
-    __table_args__ = (
-        UniqueConstraint(
-            "registration_id",
-            "type",
-            name="uq_delegate_details_registration_id_type",
-        ),
-    )
-
     registration_id: Mapped[UUID] = mapped_column(
         Uuid,
         ForeignKey("registrations.id", ondelete="CASCADE"),
         primary_key=True,
-    )
-    type: Mapped[RegistrationType] = mapped_column(
-        SQLAlchemyEnum(
-            RegistrationType,
-            name="registration_type",
-            values_callable=lambda enum: [member.value for member in enum],
-        ),
-        nullable=False,
-        default=RegistrationType.DELEGATE,
-        server_default=text("'DELEGATE'"),
     )
     emergency_contact: Mapped[str] = mapped_column(Text, nullable=False)
     grade_level: Mapped[str] = mapped_column(Text, nullable=False)
@@ -85,3 +53,33 @@ class DelegateDetail(TimestampMixin, Base):
         default=False,
         server_default=text("false"),
     )
+    registration: Mapped[Registration] = relationship(
+        back_populates="details",
+    )
+
+
+class Registration(TimestampMixin, Base):
+    __tablename__ = "registrations"
+    id: Mapped[UUID] = mapped_column(
+        Uuid, primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    name: Mapped[str] = mapped_column(nullable=False)
+    email: Mapped[str] = mapped_column(nullable=False, unique=True)
+    contact: Mapped[str] = mapped_column(nullable=False)
+    type: Mapped[RegistrationType] = mapped_column(
+        SQLAlchemyEnum(
+            RegistrationType,
+            name="registration_type",
+            values_callable=lambda enum: [member.value for member in enum],
+        ),
+        nullable=False,
+    )
+    details: Mapped[DelegateDetail] = relationship(
+        back_populates="registration",
+        uselist=False,
+        cascade="all, delete-orphan",
+    )
+
+    @validates("email")
+    def normalize_email(self, _key: str, email: str) -> str:
+        return email.strip().lower()
