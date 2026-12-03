@@ -13,7 +13,7 @@ Db = Annotated[Session, Depends(get_db)]
 
 
 @router.get("/")
-async def get_committees(db: Db) -> GetCommitteesResponse:
+def get_committees(db: Db) -> GetCommitteesResponse:
     return GetCommitteesResponse(
         data=[
             CommitteeModel.model_validate(committee)
