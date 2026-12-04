@@ -13,8 +13,8 @@ function DiplomaticCommunications() {
         DIPLOMATIC COMMUNICATIONS
       </h2>
       <address className="mt-4 flex flex-col gap-3 not-italic text-[13px] leading-5 text-[#D7EAFE] break-words">
-        <a className="transition-colors hover:text-white" href="https://instagram.com/deerwalkmun" target="_blank" rel="noreferrer">
-          <InstaIcon className="mr-2 inline-block" />@deerwalkmun
+        <a className="transition-colors hover:text-white" href="https://instagram.com/deerwalkmun4.0" target="_blank" rel="noreferrer">
+          <InstaIcon className="mr-2 inline-block" />@deerwalkmun4.0
         </a>
         <a className="transition-colors hover:text-white" href="mailto:deerwalkmun@deerwalk.edu.np">
           <MailIcon className="mr-2 inline-block" />deerwalkmun@deerwalk.edu.np
