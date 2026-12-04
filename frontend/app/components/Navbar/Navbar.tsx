@@ -80,10 +80,15 @@ function Navbar() {
         ref={menuRef}
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`fixed top-0 right-0 h-dvh w-40 bg-[#020E2A]/95 text-white z-50 p-6 flex flex-col shadow-2xl transform transition-transform duration-300 ease-in-out md:hidden ${
+        style={{
+          transition: isOpen
+            ? "translate 300ms ease-in-out, visibility 0s"
+            : "translate 300ms ease-in-out, visibility 0s linear 300ms",
+        }}
+        className={`fixed top-0 right-0 h-dvh w-40 bg-[#020E2A]/95 text-white z-50 p-6 flex flex-col shadow-2xl md:hidden ${
           isOpen
-            ? "translate-x-0 pointer-events-auto"
-            : "translate-x-full pointer-events-none"
+            ? "translate-x-0 visible pointer-events-auto"
+            : "translate-x-full invisible pointer-events-none"
         }`}
       >
         {/* Close Button */}
