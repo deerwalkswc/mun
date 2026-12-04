@@ -3,6 +3,7 @@ from uuid import UUID
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     Enum as SQLAlchemyEnum,
     ForeignKey,
     Text,
@@ -21,6 +22,16 @@ class RegistrationType(str, Enum):
 
 class DelegateDetail(TimestampMixin, Base):
     __tablename__ = "delegate_details"
+    __table_args__ = (
+        CheckConstraint(
+            """
+                first_committee_id <> second_committee_id
+                AND first_committee_id <> third_committee_id
+                AND second_committee_id <> third_committee_id
+            """,
+                name="distinct_committees",
+        ),
+    )
     registration_id: Mapped[UUID] = mapped_column(
         Uuid,
         ForeignKey("registrations.id", ondelete="CASCADE"),
