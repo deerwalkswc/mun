@@ -9,27 +9,29 @@ import Quote from './Quote'
 
 function Footer() { 
   return (
-    <footer className="mt-auto w-full border-t-2 border-[#011D5AE6]/90 bg-gradient-to-b from-[#042E73]/84 to-[#011D5A] text-white lg:h-[434.5px]">
-      <div className="mx-auto grid h-full max-w-[1280px] gap-8 px-6 pt-12 pb-8 md:px-12 lg:grid-cols-[512px_1fr] lg:px-20 lg:pt-[52px]">
-        <div className="grid content-start">
-          <LogoName />
-          <div className="mt-5">
-            <Quote />
-          </div>
-          <div className="mt-5">
-            <SecLeadership />
-          </div>
+    <footer className="w-full bg-[#011D5A]/84 border-t-[2px] border-[#011D5A]/90 px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center text-white">
+            <div className="grid w-full gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10 lg:gap-[72px]">
+              <div className="flex min-w-0 flex-col">
+                <LogoName />
+                <div className="mt-5">
+                  <Quote />
+                </div>
+                <div className="mt-5">
+                  <SecLeadership />
+                </div>
+              </div>
+              <div className="w-full md:min-w-[280px] md:pt-1 lg:min-w-[340px]">
+                <DiplomaticCommunications />
+              </div>
+              </div>
+              <div className="mt-8 flex w-full flex-col gap-5 border-t border-[#4FC3F726] pt-6 text-center md:flex-row md:items-center md:justify-between md:text-left md:mt-10 md:pt-8">
+                <CopyRight />
+                <div className="flex w-full justify-center px-2 py-1 md:w-auto md:shrink-0 md:justify-end md:px-0 md:py-0">
+                  <ActiveStatus />
+                </div>
+              </div>
         </div>
-        <div className="lg:pl-[72px]">
-          <DiplomaticCommunications />
-        </div>
-      </div>
-      <div className="-mt-[54px] border-t border-[#4FC3F726]">
-        <div className="mx-auto flex h-[54px] max-w-[1280px] flex-col justify-center gap-2 px-6 md:px-12 lg:flex-row lg:items-center lg:justify-between lg:px-20">
-          <CopyRight />
-          <ActiveStatus />
-        </div>
-      </div>
     </footer>
   )
 }
