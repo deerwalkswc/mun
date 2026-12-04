@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   basePath: "/mun_4.0",
-  trailingSlash: true,
+  trailingSlash: process.env.NODE_ENV === "production",
 
   images: {
     unoptimized: true,
