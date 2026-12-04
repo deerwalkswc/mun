@@ -1,4 +1,5 @@
 import type { TeamMember } from "./OrganizerTeamData";
+import { withBasePath } from "@/app/utils/withBasePath";
 
 export default function MemberCard({
   member,
@@ -19,7 +20,7 @@ export default function MemberCard({
       <div className="aspect-[234/263.5] overflow-hidden rounded-lg bg-[#d2e7f7] [.organizer-secretariat-section_&]:aspect-[234/293] max-[24rem]:aspect-[1.35/1] [.organizer-secretariat-section_&]:max-[24rem]:aspect-[1.35/1]">
         <img
           className="block h-full w-full object-cover"
-          src={member.portrait}
+          src={withBasePath(member.portrait)}
           alt={`Portrait of ${member.name}`}
           loading="lazy"
         />

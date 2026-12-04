@@ -10,9 +10,9 @@ function DateAddress() {
     md:gap-[14px] items-center justify-center  text-white text-[10px] md:text-[14px]
     leading-[12px] font-[500] md:font-[700] gap-2 text-center"
     >
-      <p>
+      <span>
         <Calender />
-      </p>
+      </span>
       <p>January 22–24, 2027</p>
       <p>|</p>
       <p>

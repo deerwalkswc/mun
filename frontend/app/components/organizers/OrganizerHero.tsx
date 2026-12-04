@@ -1,3 +1,5 @@
+import { withBasePath } from "@/app/utils/withBasePath";
+
 export default function OrganizerHero() {
   return (
     <section
@@ -6,7 +8,7 @@ export default function OrganizerHero() {
     >
       <img
         className="pointer-events-none absolute -top-[5.0625rem] left-1/2 -z-[1] h-auto w-[max(100%,80.375rem)] max-w-none -translate-x-1/2 max-[42rem]:right-0 max-[42rem]:left-auto max-[42rem]:w-[80.375rem] max-[42rem]:translate-x-0"
-        src="/organizers/hero-background.svg"
+        src={withBasePath("/organizers/hero-background.svg")}
         alt=""
         aria-hidden="true"
       />
