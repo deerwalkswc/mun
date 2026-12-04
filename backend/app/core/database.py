@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from sqlalchemy import URL, DateTime, MetaData, create_engine, func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker, Session
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 from app.core.config import get_settings
 
 NAMING_CONVENTION = {
@@ -21,13 +21,13 @@ class Base(DeclarativeBase):
 settings = get_settings()
 
 database_url = URL.create(
-        drivername="postgresql+psycopg",
-        username=settings.postgres_user,
-        password=settings.postgres_password,
-        database=settings.postgres_db,
-        host=settings.postgres_host,
-        port=settings.postgres_port
-        )
+    drivername="postgresql+psycopg",
+    username=settings.postgres_user,
+    password=settings.postgres_password,
+    database=settings.postgres_db,
+    host=settings.postgres_host,
+    port=settings.postgres_port,
+)
 
 engine = create_engine(database_url)
 
