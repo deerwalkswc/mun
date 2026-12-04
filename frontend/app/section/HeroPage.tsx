@@ -1,9 +1,27 @@
-import React from 'react'
+import React from "react";
+import DateAddress from "../components/hero/DateAddress";
+import HeadersTitle from "../components/hero/HeaderTitle";
+import Quote from "../components/hero/Quote";
+import Diplomat from "../components/hero/Diplomat";
+import HeroRegisterButton from "../components/hero/HeroRegisterButton";
+import TimeDeadline from "../components/hero/TimeDeadline";
+import { withBasePath } from "../utils/withBasePath";
 
 function HeroPage() {
   return (
-    <div>HeroPage</div>
-  )
+    <div
+      className="w-full h-150 md:h-187.75  
+    justify-center items-center flex font-generalsans flex-col 
+    bg-no-repeat bg-cover bg-center"
+      style={{ backgroundImage: `url(${withBasePath("/images/hero.svg")})` }}
+    >
+      <Diplomat />
+      <HeadersTitle />
+      <Quote />
+      <DateAddress />
+      <TimeDeadline />
+    </div>
+  );
 }
 
-export default HeroPage
+export default HeroPage;
