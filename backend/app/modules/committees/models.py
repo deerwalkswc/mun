@@ -1,7 +1,6 @@
-from datetime import datetime, timezone
 from uuid import UUID
 
-from sqlalchemy import DateTime, ForeignKey, Uuid, func, text
+from sqlalchemy import ForeignKey, Uuid, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, TimestampMixin
@@ -13,7 +12,8 @@ class Committee(TimestampMixin, Base):
         Uuid, primary_key=True, server_default=text("gen_random_uuid()")
     )
     name: Mapped[str] = mapped_column(nullable=False)
-    agenda: Mapped[str] = mapped_column(nullable=False)
+    code: Mapped[str] = mapped_column(nullable=False)
+    agenda: Mapped[str | None] = mapped_column(nullable=True)
     positions: Mapped[list["Position"]] = relationship(
         secondary="committee_positions", back_populates="committees"
     )
@@ -28,6 +28,7 @@ class Position(TimestampMixin, Base):
     committees: Mapped[list["Committee"]] = relationship(
         secondary="committee_positions", back_populates="positions"
     )
+
 
 class CommitteePosition(Base):
     __tablename__ = "committee_positions"
