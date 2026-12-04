@@ -9,7 +9,7 @@ import Quote from './Quote'
 
 function Footer() { 
   return (
-    <footer className="w-full bg-[#011D5A]/84 border-t-[2px] border-[#011D5A]/90 px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
+    <footer className="w-full cursor-default bg-[#011D5A]/84 border-t-[2px] border-[#011D5A]/90 px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center text-white">
             <div className="grid w-full gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10 lg:gap-[72px]">
               <div className="flex min-w-0 flex-col">
