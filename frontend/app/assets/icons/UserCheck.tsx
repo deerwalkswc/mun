@@ -3,7 +3,7 @@ import React from "react";
 function UserCheck({ className = "" }) {
   return (
     <svg
-      xmlns="http://w3.org"
+      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
