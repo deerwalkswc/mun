@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
 
+  // Allow opening the dev server via 127.0.0.1 as well as localhost.
+  allowedDevOrigins: ["127.0.0.1"],
+
   reactCompiler: true,
 
   turbopack: {

@@ -10,7 +10,7 @@ function MainPage() {
       <HeroPage />
       <AboutTheMun />
       <CommitteAgenda />
-      <Sponsors />
+      {/* <Sponsors /> */}
     </>
   );
 }
