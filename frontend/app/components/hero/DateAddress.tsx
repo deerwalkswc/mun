@@ -26,7 +26,7 @@ function DateAddress() {
           height="24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
+          strokeWidth="2"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
