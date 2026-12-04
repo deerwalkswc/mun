@@ -1,20 +1,13 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-authors = [
-    { name = "Rijan Dahal", email = "70582929+enkoki@users.noreply.github.com" }
-]
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi[all]>=0.165.0",
+    "fastapi[standard]>=0.165.0",
+    "pydantic-settings>=2.16.3",
     "sqlalchemy>=2.1.9",
 ]
-
-[project.scripts]
-backend = "backend:main"
-
-[build-system]
-requires = ["uv_build>=0.12.13,<0.13.0"]
-build-backend = "uv_build"
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
