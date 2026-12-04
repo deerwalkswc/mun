@@ -9,12 +9,14 @@ dependencies = [
     "pydantic-settings>=2.16.3",
     "sqlalchemy>=2.1.9",
 ]
-[tool.pyright]
+
+[tool.basedpyright]
 venvPath = "."
 venv = ".venv"
-include = ["src", "tests"]
+reportUnannotatedClassAttribute = false
 
 [dependency-groups]
 dev = [
+    "basedpyright>=1.40.2",
     "pytest>=9.2.0",
 ]
