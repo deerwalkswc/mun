@@ -20,7 +20,14 @@ class DelegateDetailsModel(BaseModel):
 
     @model_validator(mode="after")
     def committees_must_differ(self):
-        chosen = [c for c in (self.first_committee_id, self.second_committee_id, self.third_committee_id)]
+        chosen = [
+            c
+            for c in (
+                self.first_committee_id,
+                self.second_committee_id,
+                self.third_committee_id,
+            )
+        ]
         if len(chosen) != len(set(chosen)):
             raise ValueError("Committee preferences must be different")
         return self
@@ -36,7 +43,9 @@ class PostRegistrationRequest(BaseModel):
 
 
 class DelegateDetailsModelResponse(BaseModel):
-    model_config: ClassVar[ConfigDict] = ConfigDict(extra="ignore", from_attributes=True)
+    model_config: ClassVar[ConfigDict] = ConfigDict(
+        extra="ignore", from_attributes=True
+    )
     emergency_contact: str = Field(min_length=10, max_length=10)
     grade_level: str
     institution_name: str
@@ -49,7 +58,9 @@ class DelegateDetailsModelResponse(BaseModel):
 
 
 class PostRegistrationResponse(BaseModel):
-    model_config: ClassVar[ConfigDict] = ConfigDict(from_attributes=True, extra="ignore")
+    model_config: ClassVar[ConfigDict] = ConfigDict(
+        from_attributes=True, extra="ignore"
+    )
     id: UUID
     name: str
     email: EmailStr

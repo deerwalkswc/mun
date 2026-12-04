@@ -13,60 +13,57 @@ class CommitteeSeed(TypedDict):
     agenda: str | None
     positions: list[str]
 
+
 SEED_DATA: list[CommitteeSeed] = [
-        {
-            'name' : 'United Nations Human Rights Council',
-            'code' : 'UNHRC',
-            'agenda': None,
-            'positions' : ['Chairperson', 'Vice Chairperson']
-            },
-
-        {
-            'name' : 'United Nations Children’s Fund',
-            'code' : 'UNICEF',
-            'agenda': None,
-            'positions' : ['Chairperson', 'Vice Chairperson']
-            },
-
-        {
-            'name' : 'United Nations Office for Disaster Risk Reduction',
-            'code' : 'UNDRR',
-            'agenda': None,
-            'positions' : ['Chairperson', 'Vice Chairperson']
-            },
-
-        {
-            'name' : 'United Nations Entity for Gender Equality and the Empowerment of Women',
-            'code' : 'UNWOMEN',
-            'agenda': None,
-            'positions' : ['Chairperson', 'Vice Chairperson']
-            },
-
-        {
-            'name' : 'United Nations Security Council',
-            'code' : 'UNSC',
-            'agenda': None,
-            'positions' : ['Chairperson', 'Vice Chairperson']
-            },
-        {
-            'name' : 'United Nations Office on Drugs and Crime',
-            'code' : 'UNODC',
-            'agenda': None,
-            'positions' : ['Chairperson', 'Vice Chairperson']
-            },
-        {
-            'name': 'Federal Parliament of Nepal',
-            'code': 'FPN',
-            'agenda': None,
-            'positions': ['Speaker', 'Deputy Speaker']
-            },
-        {
-            'name': 'International Press',
-            'code': 'IP',
-            'agenda': None,
-            'positions': ['Head of Press']
-            }
-        ]
+    {
+        "name": "United Nations Human Rights Council",
+        "code": "UNHRC",
+        "agenda": None,
+        "positions": ["Chairperson", "Vice Chairperson"],
+    },
+    {
+        "name": "United Nations Children’s Fund",
+        "code": "UNICEF",
+        "agenda": None,
+        "positions": ["Chairperson", "Vice Chairperson"],
+    },
+    {
+        "name": "United Nations Office for Disaster Risk Reduction",
+        "code": "UNDRR",
+        "agenda": None,
+        "positions": ["Chairperson", "Vice Chairperson"],
+    },
+    {
+        "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
+        "code": "UNWOMEN",
+        "agenda": None,
+        "positions": ["Chairperson", "Vice Chairperson"],
+    },
+    {
+        "name": "United Nations Security Council",
+        "code": "UNSC",
+        "agenda": None,
+        "positions": ["Chairperson", "Vice Chairperson"],
+    },
+    {
+        "name": "United Nations Office on Drugs and Crime",
+        "code": "UNODC",
+        "agenda": None,
+        "positions": ["Chairperson", "Vice Chairperson"],
+    },
+    {
+        "name": "Federal Parliament of Nepal",
+        "code": "FPN",
+        "agenda": None,
+        "positions": ["Speaker", "Deputy Speaker"],
+    },
+    {
+        "name": "International Press",
+        "code": "IP",
+        "agenda": None,
+        "positions": ["Head of Press"],
+    },
+]
 
 
 def seed_committees_and_positions() -> None:
@@ -88,8 +85,7 @@ def _apply_seed_data(session: Session) -> None:
         ).all()
     }
     positions = {
-        position.name: position
-        for position in session.scalars(select(Position)).all()
+        position.name: position for position in session.scalars(select(Position)).all()
     }
 
     for item in SEED_DATA:

@@ -28,7 +28,7 @@ class DelegateDetail(TimestampMixin, Base):
                 AND first_committee_id <> third_committee_id
                 AND second_committee_id <> third_committee_id
             """,
-                name="distinct_committees",
+            name="distinct_committees",
         ),
     )
     registration_id: Mapped[UUID] = mapped_column(
