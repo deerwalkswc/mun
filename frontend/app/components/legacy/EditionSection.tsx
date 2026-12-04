@@ -134,8 +134,8 @@ const editions: EditionData[] = [
 
 export default function EditionSection() {
   return (
-    <section className="w-full px-[2.25rem] pb-[5.375rem] pt-[4.25rem]">
-      <div className="mx-auto flex max-w-[75rem] flex-col gap-[5.375rem]">
+    <section className="w-full px-4 pb-14 pt-12 sm:px-[2.25rem] sm:pb-[5.375rem] sm:pt-[4.25rem]">
+      <div className="mx-auto flex max-w-[75rem] flex-col gap-16 sm:gap-[5.375rem]">
         {editions.map((edition, index) => (
           <EditionCard
             key={edition.title}

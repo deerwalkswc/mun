@@ -24,8 +24,8 @@ function Footer() {
           <DiplomaticCommunications />
         </div>
       </div>
-      <div className="-mt-[54px] border-t border-[#4FC3F726]">
-        <div className="mx-auto flex h-[54px] max-w-[1280px] flex-col justify-center gap-2 px-6 md:px-12 lg:flex-row lg:items-center lg:justify-between lg:px-20">
+      <div className="border-t border-[#4FC3F726] lg:-mt-[54px]">
+        <div className="mx-auto flex min-h-[54px] max-w-[1280px] flex-col justify-center gap-2 px-6 py-3 md:px-12 lg:h-[54px] lg:flex-row lg:items-center lg:justify-between lg:px-20 lg:py-0">
           <CopyRight />
           <ActiveStatus />
         </div>

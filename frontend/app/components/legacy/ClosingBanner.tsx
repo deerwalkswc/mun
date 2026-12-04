@@ -1,7 +1,7 @@
 export default function ClosingBanner() {
   return (
-    <section className="mx-auto w-full max-w-[75rem] pb-[5.5rem]">
-      <div className="relative grid min-h-[16.25rem] grid-cols-1 items-center gap-[2rem] overflow-hidden rounded-[0.75rem] border border-[#1E63D6]/60 bg-[linear-gradient(110deg,#0B2E6B_0%,#1E63D6_100%)] px-[3rem] py-[2.5rem] text-white shadow-[0_0.5rem_1.5rem_rgba(11,46,107,0.14)] lg:grid-cols-[minmax(0,1fr)_auto]">
+    <section className="mx-auto w-full max-w-[75rem] px-4 pb-[5.5rem] sm:px-[2.25rem]">
+      <div className="relative grid min-h-[16.25rem] grid-cols-1 items-center gap-[2rem] overflow-hidden rounded-[0.75rem] border border-[#1E63D6]/60 bg-[linear-gradient(110deg,#0B2E6B_0%,#1E63D6_100%)] px-4 py-6 text-white shadow-[0_0.5rem_1.5rem_rgba(11,46,107,0.14)] sm:px-[3rem] sm:py-[2.5rem] lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="pointer-events-none absolute -bottom-[7rem] -right-[5rem] h-[20rem] w-[20rem] rounded-full bg-[#70BDFF]/10 blur-[4rem]" />
 
         <div className="relative z-10">
@@ -9,7 +9,7 @@ export default function ClosingBanner() {
             THE NEXT HORIZON
           </p>
 
-          <h2 className="max-w-[45rem] text-[2rem] font-bold leading-[1.08] tracking-[-0.035em]">
+          <h2 className="max-w-[45rem] text-[clamp(1.5rem,5vw,2rem)] font-bold leading-[1.08] tracking-[-0.035em]">
             Be Part of the Next Chapter — Deerwalk MUN 4.0 awaits your voice.
           </h2>
 

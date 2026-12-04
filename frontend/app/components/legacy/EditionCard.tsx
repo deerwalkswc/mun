@@ -34,7 +34,7 @@ export default function EditionCard({
 }: EditionCardProps) {
   return (
     <div>
-      <article className="relative grid overflow-hidden rounded-[0.75rem] border border-[#B3E5FC] bg-[linear-gradient(135deg,#FFFFFF_0%,#B3E5FC_100%)] px-[2rem] py-[1.875rem] shadow-[0_0.5rem_1.5rem_rgba(11,46,107,0.06)] lg:min-h-[19.5rem] lg:grid-cols-[42%_58%]">
+      <article className="relative grid overflow-hidden rounded-[0.75rem] border border-[#B3E5FC] bg-[linear-gradient(135deg,#FFFFFF_0%,#B3E5FC_100%)] px-4 py-5 shadow-[0_0.5rem_1.5rem_rgba(11,46,107,0.06)] sm:px-8 sm:py-[1.875rem] lg:min-h-[19.5rem] lg:grid-cols-[42%_58%]">
         <div className="flex flex-col justify-between gap-[1.5rem] lg:pr-[2rem]">
           <div>
             <p className="mb-[0.625rem] flex items-center gap-[0.5rem] text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-[#0B2E6B]">
@@ -42,7 +42,7 @@ export default function EditionCard({
               {edition.editionLabel}
             </p>
 
-            <h2 className="text-[1.875rem] font-bold leading-[1.1] tracking-[-0.04em] text-[#0B2E6B]">
+            <h2 className="text-[clamp(1.5rem,5vw,1.875rem)] font-bold leading-[1.1] tracking-[-0.04em] text-[#0B2E6B]">
               {edition.title}
             </h2>
 
@@ -51,7 +51,7 @@ export default function EditionCard({
             </p>
           </div>
 
-          <dl className="grid grid-cols-3 border-t border-[#C9DFF2] pt-[1rem]">
+          <dl className="grid grid-cols-2 gap-y-4 border-t border-[#C9DFF2] pt-[1rem] sm:grid-cols-3">
             <div>
               <dt className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#1E63D6]">
                 Date
@@ -68,7 +68,7 @@ export default function EditionCard({
                 {edition.committees}
               </dd>
             </div>
-            <div className="border-l border-[#C9DFF2] pl-[1rem]">
+            <div className="col-span-2 border-t border-[#C9DFF2] pt-3 sm:col-span-1 sm:border-l sm:border-t-0 sm:pt-0 sm:pl-[1rem]">
               <dt className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#1E63D6]">
                 Delegates
               </dt>
@@ -79,7 +79,7 @@ export default function EditionCard({
           </dl>
         </div>
 
-        <div className="grid grid-cols-2 gap-[1.5rem] border-t border-[#C9DFF2] pt-[1.5rem] lg:border-l lg:border-t-0 lg:pl-[2rem] lg:pt-0">
+        <div className="grid grid-cols-2 gap-3 border-t border-[#C9DFF2] pt-[1.5rem] sm:gap-[1.5rem] lg:border-l lg:border-t-0 lg:pl-[2rem] lg:pt-0">
           {edition.leaders.map((leader) => (
             <div
               key={leader.badge}
@@ -89,7 +89,7 @@ export default function EditionCard({
                 <img
                   src={leader.image}
                   alt={`${leader.name}, ${leader.role} for ${edition.title}`}
-                  className="h-[11rem] w-[8.75rem] rounded-[0.75rem] border border-[#B3E5FC] object-cover"
+                  className="aspect-[7/9] w-full max-w-[8.75rem] rounded-[0.75rem] border border-[#B3E5FC] object-cover"
                 />
                 <span className="absolute bottom-[0.5rem] left-[0.5rem] rounded-[0.25rem] bg-[#0B2E6B] px-[0.5rem] py-[0.1875rem] text-[0.625rem] font-bold text-white">
                   {leader.badge}
@@ -110,8 +110,8 @@ export default function EditionCard({
       </article>
 
       <section className="mt-[1.25rem]" aria-label={`${edition.title} glimpses`}>
-        <div className="mb-[1rem] flex items-center justify-between gap-[1rem]">
-          <h3 className="flex items-center gap-[0.5rem] text-[1rem] font-bold text-[#0B2E6B]">
+        <div className="mb-[1rem] flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-[1rem]">
+          <h3 className="flex items-center gap-[0.5rem] text-sm font-bold text-[#0B2E6B] sm:text-[1rem]">
             <span className="h-[0.5rem] w-[0.5rem] rounded-full bg-[#39BDF5]" />
             Glimpses from MUN {editionNumber}.0
           </h3>
