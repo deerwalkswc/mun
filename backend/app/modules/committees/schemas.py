@@ -14,7 +14,8 @@ class CommitteeModel(BaseModel):
     model_config: ClassVar[ConfigDict] = ConfigDict(from_attributes=True)
     id: UUID
     name: str
-    agenda: str
+    code: str
+    agenda: str | None
     positions: list[PositionModel]
 
 

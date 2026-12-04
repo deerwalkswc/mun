@@ -12,7 +12,8 @@ class Committee(TimestampMixin, Base):
         Uuid, primary_key=True, server_default=text("gen_random_uuid()")
     )
     name: Mapped[str] = mapped_column(nullable=False)
-    agenda: Mapped[str] = mapped_column(nullable=False)
+    code: Mapped[str] = mapped_column(nullable=False)
+    agenda: Mapped[str | None] = mapped_column(nullable=True)
     positions: Mapped[list["Position"]] = relationship(
         secondary="committee_positions", back_populates="committees"
     )
