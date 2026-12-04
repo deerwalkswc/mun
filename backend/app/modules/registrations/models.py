@@ -7,7 +7,6 @@ from sqlalchemy import (
     Enum as SQLAlchemyEnum,
     ForeignKey,
     Text,
-    UniqueConstraint,
     Uuid,
     text,
 )
