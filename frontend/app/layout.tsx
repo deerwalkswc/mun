@@ -5,7 +5,8 @@ import Footer from "./components/Footer/Footer";
 
 export const metadata: Metadata = {
   title: "MUN 4.0",
-  description: "MUN 4.0, hosted by the DeerExpress Club of Deerwalk Institue of Technology",
+  description:
+    "MUN 4.0, hosted by the DeerExpress Club of Deerwalk Institue of Technology",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

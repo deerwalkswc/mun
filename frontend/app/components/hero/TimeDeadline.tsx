@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import HeroRegisterButton from './HeroRegisterButton';
+import React, { useState, useEffect } from "react";
+import HeroRegisterButton from "./HeroRegisterButton";
 
 // Set your target date directly here (YYYY-MM-DDTHH:MM:SS)
-const TARGET_DATE = '2027-01-22T00:00:00';
+const TARGET_DATE = "2027-01-22T00:00:00";
 
 const UNITS = [
-  { key: 'days', label: 'DAYS', colorClass: 'text-[#FFD06A]' },
-  { key: 'hours', label: 'HRS', colorClass: 'text-white' },
-  { key: 'minutes', label: 'MIN', colorClass: 'text-[#FFD06A]' },
-  { key: 'seconds', label: 'SEC', colorClass: 'text-white' },
+  { key: "days", label: "DAYS", colorClass: "text-[#FFD06A]" },
+  { key: "hours", label: "HRS", colorClass: "text-white" },
+  { key: "minutes", label: "MIN", colorClass: "text-[#FFD06A]" },
+  { key: "seconds", label: "SEC", colorClass: "text-white" },
 ] as const;
 
 function TimeDeadline() {
@@ -50,23 +50,25 @@ function TimeDeadline() {
   }, []);
 
   const format = (num: number) =>
-    hasMounted ? String(num).padStart(2, '0') : '00';
+    hasMounted ? String(num).padStart(2, "0") : "00";
 
   return (
-    <div className='w-fit min-h-[160.25px] flex flex-col items-center justify-center'>
-      <div className='flex gap-[1.5rem] items-baseline justify-center mb-[1.5rem]'>
+    <div className="w-fit h-[50px] min-h-[160.25px] flex flex-col items-center justify-center">
+      <div className="flex md:gap-[1.5rem] items-baseline justify-center mb-[1.5rem]">
         {UNITS.map(({ key, label, colorClass }) => (
           <div
             key={key}
-            className='w-[5.5rem] shrink-0 flex flex-col items-center justify-center'
+            className="w-[4rem] shrink-0 flex flex-col items-center justify-center"
           >
             <div
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-              className={`text-[64px] leading-none font-bold font-[700] tabular-nums ${colorClass}`}
+              style={{ fontVariantNumeric: "tabular-nums" }}
+              className={`text-[40px] md:text-[64px]leading-none font-bold font-[700] tabular-nums ${colorClass}`}
             >
               {format(timeLeft[key])}
             </div>
-            <div className={`text-[16px] font-normal font-[400] mt-1 ${colorClass}`}>
+            <div
+              className={`text-[10px] md:text-[16px] font-normal font-[400] md:mt-1 ${colorClass}`}
+            >
               {label}
             </div>
           </div>

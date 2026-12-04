@@ -1,9 +1,23 @@
-import React from 'react'
+import React from "react";
 
 const HeaderTitle = () => {
   return (
-    <div className='w-[50.5rem] h-auto mx-[57px]  text-weight-[700] text-[80px] letter-spacing-[-1.5px] text-white flex items-center justify-center gap-[1rem] font-bold font-generalsans'><p>DEERWALK</p><p className='bg-gradient-to-b from-[#023D95] from-[19%] to-[#011D5A] bg-clip-text text-transparent [-webkit-text-stroke:2px_white] '>MUN 4.0</p></div>
-  )
-}
+    <div
+      className="w-auto h-auto  text-[40px] md:text-[70px] 
+    letter-spacing-[-1.5px] 
+    text-white items-center 
+    justify-center font-bold font-generalsans flex flex-col gap-0
+    md:flex-row md:gap-[1rem] text-center md:text-left"
+    >
+      <p>DEERWALK</p>
+      <p
+        className="bg-gradient-to-b from-[#023D95] from-[19%] to-[#011D5A] bg-clip-text 
+      text-transparent [-webkit-text-stroke:2px_white] "
+      >
+        MUN 4.0
+      </p>
+    </div>
+  );
+};
 
-export default HeaderTitle
+export default HeaderTitle;
