@@ -20,7 +20,7 @@ function Navbar() {
 
         <NavbarButton />
       </div>
-    </div>
+    </header>
   );
 }
 
