@@ -135,7 +135,7 @@ function Navbar() {
           </Link>
         </nav>
       </div>
-    </header>
+    </div>
   );
 }
 
