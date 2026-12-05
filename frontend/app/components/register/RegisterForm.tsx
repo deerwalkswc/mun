@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import MUNLogo from "@/app/assets/icons/MUNLogo";
 import UserPlus from "@/app/assets/icons/UserPlus";
 import {
   ApiError,
@@ -44,10 +45,15 @@ export default function RegisterForm() {
         }
       } catch (error) {
         if (!cancelled) {
-          const message =
-            error instanceof ApiError
-              ? error.detail
-              : "Could not load committees. Please refresh and try again.";
+          let message = "Could not load committees. Please refresh and try again.";
+          if (error instanceof ApiError) {
+            message = error.detail;
+          } else if (error instanceof DOMException && error.name === "TimeoutError") {
+            message = "Timed out loading committees. Is the API running?";
+          } else if (error instanceof TypeError) {
+            message =
+              "Could not reach the API. Check NEXT_PUBLIC_API_BASE_URL and that the backend is running.";
+          }
           setCommitteesError(message);
         }
       } finally {
@@ -110,19 +116,26 @@ export default function RegisterForm() {
   }
 
   return (
-    <section className="relative z-[1] mx-auto w-full max-w-[72rem] px-5 sm:px-8 lg:px-12">
+    <section className="relative z-[1] w-full px-3 pt-8 sm:px-4 sm:pt-10 md:px-5 lg:px-6">
       <form
         onSubmit={handleSubmit}
-        className="-mt-8 rounded-2xl border border-[#D6E4F0] bg-white px-5 py-8 shadow-[0_1rem_2.5rem_rgba(4,48,107,0.1)] sm:-mt-10 sm:px-8 sm:py-10 lg:px-10"
+        className="relative w-full overflow-hidden rounded-2xl border border-[#D6E4F0] bg-white px-5 py-8 shadow-[0_0.75rem_2rem_rgba(4,48,107,0.08)] sm:px-8 sm:py-10 lg:px-10"
       >
-        <div className="flex items-center gap-3">
+        <div
+          className="pointer-events-none absolute -right-8 -top-4 opacity-[0.08] sm:-right-4 sm:-top-2"
+          aria-hidden="true"
+        >
+          <MUNLogo width={220} height={200} className="h-[11rem] w-auto" />
+        </div>
+
+        <div className="relative flex items-center gap-3">
           <span className="h-px w-8 bg-[#1896FC] sm:w-10" aria-hidden="true" />
           <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#1E63D6]">
             Registration Form
           </p>
         </div>
 
-        <h2 className="mt-3 text-[clamp(1.5rem,4vw,2rem)] font-bold leading-tight tracking-[-0.03em] text-[#0B2E6B]">
+        <h2 className="relative mt-3 text-[clamp(1.5rem,4vw,2rem)] font-bold leading-tight tracking-[-0.03em] text-[#0B2E6B]">
           Delegate Information
         </h2>
 

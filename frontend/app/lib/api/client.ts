@@ -9,13 +9,14 @@ export async function apiRequest<T>(
   path: string,
   options: RequestOptions = {},
 ): Promise<T> {
-  const { body, headers, ...rest } = options;
+  const { body, headers, signal, ...rest } = options;
   const url = path.startsWith("http")
     ? path
     : `${API_V1_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
   const response = await fetch(url, {
     ...rest,
+    signal: signal ?? AbortSignal.timeout(10_000),
     headers: {
       Accept: "application/json",
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
