@@ -5,6 +5,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_name: str = "DWIT MUN Backend"
+    app_env: str
+    frontend_url: str
     postgres_user: str
     postgres_password: str
     postgres_db: str
