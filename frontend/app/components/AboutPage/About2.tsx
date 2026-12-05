@@ -6,7 +6,7 @@ import Advantage from './Advantage'
 function About2() {
   return (
     <div className='flex gap-10 min-h-194 w-full min-w-0 items-center justify-center py-16
-      lg:max-xl:gap-6 lg:max-xl:px-4
+      lg:max-xl:gap-9 lg:max-xl:px-3
       lg:flex-wrap lg:content-center lg:items-stretch
       bg-linear-to-tr from-white/84 to-[#8CCAFF]/84
       max-lg:flex-col max-lg:px-4 max-lg:py-10 max-lg:gap-8
@@ -20,9 +20,9 @@ function About2() {
                 <Description/>
             </div>
 
-            <div className='flex gap-7.5 lg:max-xl:gap-3 items-start
+            <div className='flex gap-7.5 lg:max-xl:gap-5 items-start
              max-lg:order-3 max-md:w-full
-             max-md:grid max-md:grid-cols-2
+             max-md:grid max-md:grid-cols-1
              max-md:gap-3.5 max-md:place-items-stretch'>
 
                 <Advantage
@@ -37,10 +37,7 @@ function About2() {
                             description="Moving beyond partisan gridlock to build persuasive oratory and respectful parliamentary floor debate."
                 />
 
-                <div className='max-md:col-span-2 max-md:flex
-                max-md:justify-center
-                max-md:w-[calc(50%-0.4375rem)]
-                max-md:justify-self-center'>
+                <div className='max-md:w-full'>
 
                 <Advantage
                             number={3}
