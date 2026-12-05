@@ -1,4 +1,3 @@
-
 import type { TeamMember } from "./OrganizerTeamData";
 import { withBasePath } from "@/app/utils/withBasePath";
 
@@ -124,9 +123,7 @@ export default function MemberCard({
           )}
         </div>
 
-        <p className={roleClasses}>
-          {member.role}
-        </p>
+        <p className={roleClasses}>{member.role}</p>
 
         {member.description && (
           <p
