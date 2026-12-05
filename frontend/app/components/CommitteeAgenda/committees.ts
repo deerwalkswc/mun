@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import ecofinLogo from "../../assets/icons/ecofin.svg";
 import unscLogo from "../../assets/icons/unsc.svg";
 import unhrcLogo from "../../assets/icons/unhrc.svg";
+import unepLogo from "../../assets/icons/unep.svg";
 
 export type Committee = {
   id: string;
@@ -56,7 +57,7 @@ export const committees: Committee[] = [
       "Governing Deep-Sea Mining & Protecting Marine Biodiversity Beyond National Jurisdiction",
     description:
       "Evaluates environmental impact thresholds, seabed resource extraction moratoria, and equitable benefit-sharing frameworks.",
-    logo: ecofinLogo,
+    logo: unepLogo,
   },
   {
     id: "unicef",
