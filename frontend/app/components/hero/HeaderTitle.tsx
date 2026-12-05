@@ -3,7 +3,7 @@ import React from "react";
 const HeaderTitle = () => {
   return (
     <div
-      className="w-auto h-auto  text-[40px] md:text-[70px] 
+      className="w-auto h-auto  text-[50px] md:text-[70px] 
     letter-spacing-[-1.5px] 
     text-white items-center 
     justify-center font-bold font-generalsans flex flex-col gap-0
