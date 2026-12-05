@@ -11,7 +11,6 @@ settings = get_settings()
 show_docs = False if settings.app_env == "PRODUCTION" else True
 
 
-
 app = FastAPI(
     title="DWIT MUN API",
     version="1.0",

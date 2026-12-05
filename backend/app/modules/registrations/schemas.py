@@ -36,7 +36,7 @@ class DelegateDetailsModel(BaseModel):
 class PostRegistrationRequest(BaseModel):
     model_config: ClassVar[ConfigDict] = ConfigDict(extra="forbid")
     name: str = Field(max_length=100)
-    email: Emailstr = Field(max_length=100)
+    email: EmailStr = Field(max_length=100)
     contact: str = Field(max_length=100)
     type: RegistrationType
     details: DelegateDetailsModel
@@ -49,12 +49,12 @@ class DelegateDetailsModelResponse(BaseModel):
     emergency_contact: str = Field(min_length=10, max_length=10)
     grade_level: str = Field(max_length=100)
     institution_name: str = Field(max_length=100)
-    previous_experience: str = Field(max_length=100)
+    previous_experience: str = Field(max_length=500)
     first_committee_id: UUID
     second_committee_id: UUID
     third_committee_id: UUID
-    dietary_requirements: str | None = None
-    participation_reason: str | None = None
+    dietary_requirements: str | None = Field(default=None, max_length=500)
+    participation_reason: str | None = Field(default=None, max_length=500)
 
 
 class PostRegistrationResponse(BaseModel):
@@ -63,7 +63,7 @@ class PostRegistrationResponse(BaseModel):
     )
     id: UUID
     name: str = Field(max_length=100)
-    email: Emailstr = Field(max_length=100)
+    email: EmailStr = Field(max_length=100)
     contact: str = Field(max_length=100)
     type: RegistrationType
     details: DelegateDetailsModelResponse

@@ -20,6 +20,6 @@ Db = Annotated[Session, Depends(get_db)]
 @limiter.limit("5/minute")
 @limiter.limit("20/hour")
 def register(
-        request: Request, response: Response, req: PostRegistrationRequest, db: Db
+    request: Request, response: Response, req: PostRegistrationRequest, db: Db
 ) -> PostRegistrationResponse:
     return service.register(req, db)

@@ -34,7 +34,9 @@ def send_mail(to: EmailStr, name: str):
     _attach_png(message, settings.payment_qr_prime_path)
     _attach_png(message, settings.payment_qr_second_path)
 
-    with smtplib.SMTP(host=settings.smtp_host, port=settings.smtp_port, timeout=10) as smtp:
+    with smtplib.SMTP(
+        host=settings.smtp_host, port=settings.smtp_port, timeout=10
+    ) as smtp:
         smtp.starttls()
         smtp.login(user=settings.smtp_username, password=settings.smtp_password)
         smtp.send_message(message)
