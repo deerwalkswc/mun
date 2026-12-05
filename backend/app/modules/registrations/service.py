@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.email import send_mail
+from app.core.turnstile import TurnstileError, verify_turnstile
 from app.modules.registrations.models import DelegateDetail, Registration
 from app.modules.registrations.schemas import (
     DelegateDetailsModelResponse,
@@ -25,6 +26,7 @@ logger = logging.getLogger(__name__)
 
 def register(req: PostRegistrationRequest, db: Db):
     try:
+        verify_turnstile(req.turnstile_token)
         with db.begin():
             registration = Registration(
                 name=req.name,
@@ -63,7 +65,8 @@ def register(req: PostRegistrationRequest, db: Db):
                     participation_reason=registration.details.participation_reason,
                 ),
             )
-
+    except TurnstileError:
+        raise HTTPException(status_code=400, detail="Could not verify the form")
     except IntegrityError as exc:
         original = exc.orig
         if isinstance(original, ForeignKeyViolation):
@@ -86,7 +89,7 @@ def register(req: PostRegistrationRequest, db: Db):
         raise
     try:
         send_mail(to=registration_response.email, name=registration_response.name)
-    except smtplib.SMTPException, OSError:
+    except (smtplib.SMTPException, OSError):
         logger.exception(
             f"Failed to send registration mail for email: {registration_response.email}"
         )

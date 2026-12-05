@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     payment_qr_prime_path: str
     payment_qr_second_path: str
 
+    turnstile_secret_key: str
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
