@@ -5,6 +5,7 @@ import unhrcLogo from "../../assets/icons/unhrc.svg";
 import unepLogo from "../../assets/icons/unep.svg";
 import unicefLogo from "../../assets/icons/unicef.svg";
 import unwomenLogo from "../../assets/icons/unwomen.svg";
+import ipcLogo from "../../assets/icons/ipc.svg";
 
 export type Committee = {
   id: string;
@@ -92,6 +93,6 @@ export const committees: Committee[] = [
       "Investigative War Reporting, Editorial Accountability & Live Briefings",
     description:
       "Operating beyond national delegations, journalists interrogate evolving negotiations and hold diplomatic blocs accountable.",
-    logo: ecofinLogo,
+    logo: ipcLogo,
   },
 ];
