@@ -6,7 +6,7 @@ function HeroRegisterButton() {
   return (
     <Link href="/register">
       <button
-        className="w-[150.5px] md:w-[198.5px] h-[35.25px] md:h-[49.25px] 
+        className="cursor-pointer w-[150.5px] md:w-[198.5px] h-[35.25px] md:h-[49.25px] 
     bg-gradient-to-t from-[#011D5A] to-[#023D95] 
     text-white font-bold rounded-full 
     flex items-center justify-center gap-[8px] 

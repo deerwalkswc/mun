@@ -35,8 +35,8 @@ function Navbar() {
       <div className="flex items-center gap-3 md:gap-13">
         <nav className="text-sm text-white font-bold gap-8 w-max hidden md:flex">
           <Link href="/">Home</Link>
-          <Link href="/legacy">Legacy</Link>
-          <Link href="/organizers">Organizers</Link>
+          {/* <Link href="/legacy">Legacy</Link> */}
+          {/* <Link href="/organizers">Organizers</Link> */}
         </nav>
 
         <NavbarButton />
@@ -123,7 +123,7 @@ function Navbar() {
           >
             Home
           </Link>
-          <Link
+          {/* <Link
             href="/legacy"
             tabIndex={isOpen ? 0 : -1}
             onClick={() => setIsOpen(false)}
@@ -138,7 +138,7 @@ function Navbar() {
             className="hover:text-gray-300 transition-colors"
           >
             Organizers
-          </Link>
+          </Link> */}
         </nav>
       </aside>
     </header>
