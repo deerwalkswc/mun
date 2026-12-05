@@ -3,11 +3,22 @@ name = "backend"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.165.0",
+    "httpx>=0.28.1",
+    "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
+    "slowapi>=0.1.10",
     "sqlalchemy>=2.1.9",
 ]
-[tool.pyright]
+
+[tool.basedpyright]
 venvPath = "."
 venv = ".venv"
-include = ["src", "tests"]
+reportUnannotatedClassAttribute = false
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "pytest>=9.2.0",
+]
