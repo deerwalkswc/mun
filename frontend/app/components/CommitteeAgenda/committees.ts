@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import ecofinLogo from "../../assets/icons/ecofin.svg";
 import unscLogo from "../../assets/icons/unsc.svg";
+import unhrcLogo from "../../assets/icons/unhrc.svg";
 
 export type Committee = {
   id: string;
@@ -33,7 +34,7 @@ export const committees: Committee[] = [
       "Safeguarding Digital Habeas Corpus: Regulating Commercial Spyware & Mass Surveillance",
     description:
       "Formulates international frameworks regulating zero-click surveillance tech, digital privacy infractions, and journalist safety.",
-    logo: ecofinLogo,
+    logo: unhrcLogo,
   },
   {
     id: "ecofin",
