@@ -9,7 +9,7 @@ export default function Info() {
      rounded-2xl bg-linear-to-b from-[#234985] to-[#023A90] border border-[#B3E5FC]
       px-10 pt-10.75 pb-14
       max-md:h-auto max-md:px-6 max-md:pt-8 max-md:pb-8 gap-8
-      lg:max-xl:w-85 lg:max-xl:max-w-none lg:max-xl:px-6'>
+      lg:max-xl:w-80 lg:max-xl:max-w-none lg:max-xl:px-6'>
 
       <div className='flex flex-col items-center w-full min-w-0'>
 

@@ -26,7 +26,7 @@ export default function Advantage({
      transition-all duration-300
      max-md:top-0 max-md:left-0
      max-md:w-full max-md:max-w-none
-     max-md:h-auto max-md:min-h-44
+     max-md:h-auto max-md:min-h-0
      max-md:p-3.5 max-md:gap-1
      max-sm:rounded-xl
      lg:max-xl:w-48 lg:max-xl:h-auto lg:max-xl:min-h-[209.81px]
@@ -48,7 +48,7 @@ export default function Advantage({
      whitespace-nowrap
      leading-[22.5px] tracking-normal items-center
      group-hover:text-[#B3E5FC]
-     max-md:w-full max-md:h-auto max-md:whitespace-normal
+     max-md:w-full max-md:h-auto! max-md:whitespace-normal
      max-sm:text-[13px] max-sm:leading-4.25
      lg:max-xl:w-full lg:max-xl:h-auto lg:max-xl:whitespace-normal lg:max-xl:text-[13px]'>
         {title}
@@ -59,7 +59,7 @@ export default function Advantage({
      align-middle w-[160.68px] h-20.5
      leading-[20.31px] tracking-normal items-center
      group-hover:text-[#FFFFFF]
-     max-md:w-full max-md:h-auto
+     max-md:w-full max-md:h-auto!
      max-sm:text-[11px] max-sm:leading-4
      lg:max-xl:w-full lg:max-xl:h-auto lg:max-xl:text-[12px]'>
         {description}
