@@ -73,7 +73,7 @@ export const committees: Committee[] = [
     logo: unicefLogo,
   },
   {
-    id: "un-women",
+    id: "unwomen",
     name: "UN Women",
     fullName: "United Nations Entity for Gender Equality and the Empowerment of Women",
     level: "Beginner / Intermediate",
