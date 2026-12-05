@@ -116,16 +116,20 @@ export default function RegisterForm() {
   }
 
   return (
-    <section className="relative z-[1] w-full px-3 pt-8 sm:px-4 sm:pt-10 md:px-5 lg:px-6">
+    <section className="relative z-[1] w-full px-4 pt-6 sm:px-5 sm:pt-8 md:px-6 md:pt-10 lg:px-8">
       <form
         onSubmit={handleSubmit}
-        className="relative w-full overflow-hidden rounded-2xl border border-[#D6E4F0] bg-white px-5 py-8 shadow-[0_0.75rem_2rem_rgba(4,48,107,0.08)] sm:px-8 sm:py-10 lg:px-10"
+        className="relative w-full overflow-hidden rounded-2xl border border-[#D6E4F0] bg-white px-4 py-7 shadow-[0_0.75rem_2rem_rgba(4,48,107,0.08)] sm:px-6 sm:py-9 md:px-8 md:py-10 lg:px-10"
       >
         <div
-          className="pointer-events-none absolute -right-8 -top-4 opacity-[0.08] sm:-right-4 sm:-top-2"
+          className="pointer-events-none absolute -right-6 -top-3 opacity-[0.08] sm:-right-4 sm:-top-2"
           aria-hidden="true"
         >
-          <MUNLogo width={220} height={200} className="h-[11rem] w-auto" />
+          <MUNLogo
+            width={220}
+            height={200}
+            className="h-28 w-auto sm:h-36 md:h-[11rem]"
+          />
         </div>
 
         <div className="relative flex items-center gap-3">

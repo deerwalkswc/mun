@@ -26,7 +26,7 @@ function Navbar() {
   }, [isOpen]);
 
   return (
-    <header className="w-screen max-md:h-15 md:h-20 bg-[#020E2A]/34 flex justify-between items-center px-3 md:px-16 py-2 md:py-4 fixed top-0 left-0 z-50 backdrop-blur-xs">
+    <header className="fixed top-0 left-0 z-50 flex w-full max-w-[100vw] items-center justify-between bg-[#020E2A]/34 px-3 py-2 backdrop-blur-xs max-md:h-15 md:h-20 md:px-16 md:py-4">
       <div>
         <Link href="/">
           <MUNLogo className="max-sm:w-12.5 max-sm:h-10" />
