@@ -1,7 +1,8 @@
 import SponsorCard from "../components/Sponsors/SponsorCard";
 import { sponsors } from "../components/Sponsors/sponsors";
+import { withBasePath } from "../utils/withBasePath";
 
-const BG_IMAGE = "/images/sponsors-bg.svg";
+const BG_IMAGE = withBasePath("/images/sponsors-bg.svg");
 
 export default function Sponsors() {
   const titleSponsors = sponsors.filter((s) => s.tier === "title");
