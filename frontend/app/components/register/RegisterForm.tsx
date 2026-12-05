@@ -45,10 +45,14 @@ export default function RegisterForm() {
         }
       } catch (error) {
         if (!cancelled) {
-          let message = "Could not load committees. Please refresh and try again.";
+          let message =
+            "Could not load committees. Please refresh and try again.";
           if (error instanceof ApiError) {
             message = error.detail;
-          } else if (error instanceof DOMException && error.name === "TimeoutError") {
+          } else if (
+            error instanceof DOMException &&
+            error.name === "TimeoutError"
+          ) {
             message = "Timed out loading committees. Is the API running?";
           } else if (error instanceof TypeError) {
             message =

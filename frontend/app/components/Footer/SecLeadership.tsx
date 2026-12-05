@@ -1,8 +1,8 @@
-import React from 'react'
+import React from "react";
 
 function SecLeadership() {
   return (
-  <section className="w-full max-w-[32rem] rounded-[0.75rem] border-[0.063rem] border-[#4FC3F74D] bg-[#0B2E6BCC] px-4 py-3">
+    <section className="w-full max-w-[32rem] rounded-[0.75rem] border-[0.063rem] border-[#4FC3F74D] bg-[#0B2E6BCC] px-4 py-3">
       <h2 className="text-[0.625rem] font-bold leading-[0.9375rem] text-[#4FC3F7]">
         SECRETARIAT LEADERSHIP
       </h2>
@@ -26,9 +26,7 @@ function SecLeadership() {
         </div>
       </div>
     </section>
-
-    
-  )
+  );
 }
 
-export default SecLeadership
+export default SecLeadership;
