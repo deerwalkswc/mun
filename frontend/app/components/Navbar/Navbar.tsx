@@ -41,7 +41,7 @@ function Navbar() {
       <header className="fixed top-0 left-0 z-40 flex w-full max-w-[100vw] items-center justify-between bg-[#020E2A]/34 px-3 py-2 backdrop-blur-sm max-md:h-15 md:h-20 md:px-16 md:py-4">
         <div>
           <Link href="/">
-            <MUNLogo className="max-sm:w-12.5 max-sm:h-10" />
+            <MUNLogo className="max-sm:w-12 max-sm:h-10" />
           </Link>
         </div>
 
@@ -52,7 +52,9 @@ function Navbar() {
             <Link href="/organizers">Organizers</Link>
           </nav>
 
-          <NavbarButton />
+          <div className="hidden md:block">
+            <NavbarButton />
+          </div>
 
           {/* Mobile Hamburger Button */}
           <button
@@ -146,6 +148,14 @@ function Navbar() {
           >
             Organizers
           </Link>
+
+          {/* Directly below Organizers */}
+          <div
+            onClick={() => setIsOpen(false)}
+            className="font-normal border-t border-[#B3E5FC]/50 mt-6 pt-6"
+          >
+            <NavbarButton />
+          </div>
         </nav>
       </aside>
     </>
