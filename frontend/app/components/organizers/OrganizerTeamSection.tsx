@@ -1,4 +1,3 @@
-
 import type { TeamSectionConfig } from "./OrganizerTeamData";
 import MemberCard from "./OrganizerMemberCard";
 
@@ -8,9 +7,7 @@ export default function TeamSection({
   section: TeamSectionConfig;
 }) {
   const variantClass =
-    section.variant === "secretariat"
-      ? " organizer-secretariat-section"
-      : "";
+    section.variant === "secretariat" ? " organizer-secretariat-section" : "";
 
   return (
     <section

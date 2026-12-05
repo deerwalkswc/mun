@@ -1,5 +1,5 @@
-import MUNLogo from '@/app/assets/icons/MUNLogo'
-import React from 'react'
+import MUNLogo from "@/app/assets/icons/MUNLogo";
+import React from "react";
 
 function LogoName() {
   return (
@@ -11,12 +11,15 @@ function LogoName() {
         </p>
         <p className="mt-1 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14rem] text-[#B3E5FC]">
           <span>4.0</span>
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F4C456]" />
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F4C456]"
+          />
           <span>4TH EDITION</span>
         </p>
       </div>
     </div>
-  )
+  );
 }
 
-export default LogoName
+export default LogoName;

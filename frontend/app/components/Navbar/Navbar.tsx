@@ -38,18 +38,18 @@ function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 z-40 flex w-full max-w-[100vw] items-center justify-between bg-[#020E2A]/34 px-3 py-2 backdrop-blur-sm max-md:h-15 md:h-20 md:px-16 md:py-4">
+      <header className="fixed top-0 left-0 z-40 flex w-full max-w-[100vw] items-center justify-between bg-[#020E2A]/34 px-3 py-2 backdrop-blur-xs max-md:h-15 md:h-20 md:px-16 md:py-4">
         <div>
           <Link href="/">
-            <MUNLogo className="max-sm:w-12 max-sm:h-10" />
+            <MUNLogo className="max-sm:w-12.5 max-sm:h-10" />
           </Link>
         </div>
 
         <div className="flex items-center gap-3 md:gap-12">
           <nav className="text-[14px] md:text-[18px] text-white font-bold gap-12 w-max hidden md:flex">
             <Link href="/">Home</Link>
-            <Link href="/legacy">Legacy</Link>
-            <Link href="/organizers">Organizers</Link>
+            {/* <Link href="/legacy">Legacy</Link> */}
+            {/* <Link href="/organizers">Organizers</Link> */}
           </nav>
 
           <div className="hidden md:block">
@@ -132,7 +132,7 @@ function Navbar() {
           >
             Home
           </Link>
-          <Link
+          {/* <Link
             href="/legacy"
             tabIndex={isOpen ? 0 : -1}
             onClick={() => setIsOpen(false)}
@@ -147,9 +147,8 @@ function Navbar() {
             className="hover:text-gray-300 transition-colors"
           >
             Organizers
-          </Link>
+          </Link> */}
 
-          {/* Directly below Organizers */}
           <div
             onClick={() => setIsOpen(false)}
             className="font-normal border-t border-[#B3E5FC]/50 mt-6 pt-6"

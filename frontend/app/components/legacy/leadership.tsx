@@ -1,4 +1,3 @@
-
 type LeaderProps = {
   name: string;
   position: string;
@@ -17,24 +16,17 @@ function Leader({ name, position, initials }: LeaderProps) {
           aria-label="Avatar placeholder"
         >
           <circle cx="50" cy="34" r="19" fill="#1E63D6" />
-          <path
-            d="M15 92c2-23 16-36 35-36s33 13 35 36"
-            fill="#04306B"
-          />
+          <path d="M15 92c2-23 16-36 35-36s33 13 35 36" fill="#04306B" />
         </svg>
       </div>
 
-      <h3 className="mb-2 text-xl font-bold text-[#0B2E6B]">
-        {name}
-      </h3>
+      <h3 className="mb-2 text-xl font-bold text-[#0B2E6B]">{name}</h3>
 
       <p className="text-sm font-semibold uppercase tracking-wider text-[#1E63D6]">
         {position}
       </p>
 
-      <p className="mt-4 text-xs text-slate-400">
-        {initials}
-      </p>
+      <p className="mt-4 text-xs text-slate-400">{initials}</p>
     </article>
   );
 }
@@ -52,8 +44,8 @@ export default function Leadership() {
         </h2>
 
         <p className="mb-10 max-w-2xl leading-7 text-slate-600">
-          Meet the student leaders who help shape the vision,
-          direction, and experience of DeerMUN.
+          Meet the student leaders who help shape the vision, direction, and
+          experience of DeerMUN.
         </p>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

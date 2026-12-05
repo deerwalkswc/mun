@@ -1,7 +1,8 @@
 import SponsorCard from "../components/Sponsors/SponsorCard";
 import { sponsors } from "../components/Sponsors/sponsors";
+import { withBasePath } from "../utils/withBasePath";
 
-const BG_IMAGE = "/images/sponsors-bg.svg";
+const BG_IMAGE = withBasePath("/images/sponsors-bg.svg");
 
 export default function Sponsors() {
   const titleSponsors = sponsors.filter((s) => s.tier === "title");
@@ -11,7 +12,10 @@ export default function Sponsors() {
   const rightPartners = partners.slice(half);
 
   return (
-    <section id="sponsors" className="relative overflow-hidden bg-[#0b2e6b] px-6 py-16 md:px-16">
+    <section
+      id="sponsors"
+      className="relative overflow-hidden bg-[#0b2e6b] px-6 py-16 md:px-16"
+    >
       <img
         src={BG_IMAGE}
         alt=""
@@ -26,7 +30,9 @@ export default function Sponsors() {
             Collaboration &amp; Support
           </p>
         </div>
-        <h2 className="mt-3 text-4xl font-bold text-[#b3e5fc] md:text-5xl">Our Sponsors</h2>
+        <h2 className="mt-3 text-4xl font-bold text-[#b3e5fc] md:text-5xl">
+          Our Sponsors
+        </h2>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {/* Title sponsors: first on mobile, middle on desktop */}

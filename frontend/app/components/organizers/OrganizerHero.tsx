@@ -1,4 +1,3 @@
-
 import { withBasePath } from "@/app/utils/withBasePath";
 
 export default function OrganizerHero() {
@@ -56,8 +55,8 @@ export default function OrganizerHero() {
         "
       >
         <h1
-  id="team-page-title"
-  className="
+          id="team-page-title"
+          className="
     m-0 ml-[1.8125rem]
     text-[4.6875rem]
     leading-[0.98]
@@ -76,14 +75,14 @@ export default function OrganizerHero() {
 
     max-[24rem]:text-[1.75rem]
   "
->
-  <span className="mr-3 max-[42rem]:mr-0 max-[42rem]:block">
-    MEET THE
-  </span>
-  <span className="text-[#309cf0] max-[42rem]:block max-[42rem]:mt-2">
-    TEAM
-  </span>
-</h1>
+        >
+          <span className="mr-3 max-[42rem]:mr-0 max-[42rem]:block">
+            MEET THE
+          </span>
+          <span className="text-[#309cf0] max-[42rem]:block max-[42rem]:mt-2">
+            TEAM
+          </span>
+        </h1>
       </div>
     </section>
   );

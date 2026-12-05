@@ -1,8 +1,9 @@
 import Image from "next/image";
 import MainCard from "../components/CommitteeAgenda/MainCard";
 import releaseIcon from "../assets/icons/verified.svg";
+import { withBasePath } from "../utils/withBasePath";
 
-const BG_IMAGE = "/images/committee-bg.svg";
+const BG_IMAGE = withBasePath("/images/committee-bg.svg");
 
 export default function CommitteAgenda() {
   return (
@@ -33,7 +34,14 @@ export default function CommitteAgenda() {
           </div>
 
           <span className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-[#0b2e6b] px-4 py-2 text-xs font-medium text-white">
-            <Image src={releaseIcon} alt="" width={16} height={16} unoptimized className="h-4 w-4" />
+            <Image
+              src={releaseIcon}
+              alt=""
+              width={16}
+              height={16}
+              unoptimized
+              className="h-4 w-4"
+            />
             Background Guides Release: Dec 15, 2026
           </span>
         </div>

@@ -12,10 +12,7 @@ type TurnstileRenderOptions = {
 };
 
 type TurnstileApi = {
-  render: (
-    container: HTMLElement,
-    options: TurnstileRenderOptions,
-  ) => string;
+  render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
   reset: (widgetId?: string) => void;
   remove: (widgetId?: string) => void;
 };
@@ -35,7 +32,9 @@ type TurnstileWidgetProps = {
   onTokenChange: (token: string) => void;
 };
 
-export default function TurnstileWidget({ onTokenChange }: TurnstileWidgetProps) {
+export default function TurnstileWidget({
+  onTokenChange,
+}: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const onTokenChangeRef = useRef(onTokenChange);
