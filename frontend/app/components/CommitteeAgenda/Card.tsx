@@ -15,7 +15,7 @@ export default function Card({ committee, isSelected, onSelect }: CardProps) {
       aria-pressed={isSelected}
       className={`flex aspect-square basis-[calc(50%-0.75rem)] flex-col items-center justify-center gap-2 rounded-xl border border-white/50 p-3 shadow-lg shadow-[#0b2e6b]/20 backdrop-blur-sm transition-all duration-300 ease-out md:aspect-5/4 md:basis-[calc(25%-1.125rem)] md:gap-4 md:p-4 ${isSelected
         ? "bg-[#0b2e6b]"
-        : "bg-white/70 hover:-translate-y-1.5 hover:bg-white/55 hover:shadow-xl hover:shadow-[#0b2e6b]/30 active:scale-95"
+        : "bg-white/75 hover:-translate-y-1.5 hover:bg-white/55 hover:shadow-xl hover:shadow-[#0b2e6b]/30 active:scale-95"
         }`}
     >
       <Image
