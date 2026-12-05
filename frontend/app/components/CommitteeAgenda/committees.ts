@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import ecofinLogo from "../../assets/icons/ecofin.svg";
+import unscLogo from "../../assets/icons/unsc.svg";
 
 export type Committee = {
   id: string;
@@ -21,7 +22,7 @@ export const committees: Committee[] = [
       "Mitigating Asymetric Chokepoint Threats & Maritime Security in Contested Waters",
     description:
       "Address vulnerabolities in commercial corridors, soverign transit rights under UNCLOS, and crisis intercention protocols.",
-    logo: ecofinLogo,
+    logo: unscLogo,
   },
   {
     id: "unhrc",
