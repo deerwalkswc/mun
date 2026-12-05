@@ -1,10 +1,10 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, Request, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.main import limiter
+from app.core.limiter import limiter
 from app.modules.registrations.schemas import (
     PostRegistrationRequest,
     PostRegistrationResponse,
@@ -20,6 +20,6 @@ Db = Annotated[Session, Depends(get_db)]
 @limiter.limit("5/minute")
 @limiter.limit("20/hour")
 def register(
-    _request: Request, req: PostRegistrationRequest, db: Db
+        request: Request, response: Response, req: PostRegistrationRequest, db: Db
 ) -> PostRegistrationResponse:
     return service.register(req, db)

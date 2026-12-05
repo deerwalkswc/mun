@@ -1,3 +1,5 @@
+import logging
+import smtplib
 from typing import Annotated
 
 from psycopg.errors import ForeignKeyViolation, UniqueViolation
@@ -7,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.email import send_mail
 from app.modules.registrations.models import DelegateDetail, Registration
 from app.modules.registrations.schemas import (
     DelegateDetailsModelResponse,
@@ -16,6 +19,8 @@ from app.modules.registrations.schemas import (
 
 
 Db = Annotated[Session, Depends(get_db)]
+
+logger = logging.getLogger(__name__)
 
 
 def register(req: PostRegistrationRequest, db: Db):
@@ -58,7 +63,6 @@ def register(req: PostRegistrationRequest, db: Db):
                     participation_reason=registration.details.participation_reason,
                 ),
             )
-            return registration_response
 
     except IntegrityError as exc:
         original = exc.orig
@@ -80,3 +84,9 @@ def register(req: PostRegistrationRequest, db: Db):
                 status_code=409, detail="Email is already registered"
             ) from exc
         raise
+    try:
+        send_mail(to=registration_response.email, name=registration_response.name)
+    except (smtplib.SMTPException, OSError):
+        logger.exception(f"Failed to send registration mail for email: {registration_response.email}")
+    return registration_response
+
