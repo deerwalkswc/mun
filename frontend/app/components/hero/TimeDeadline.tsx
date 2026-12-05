@@ -54,7 +54,7 @@ function TimeDeadline() {
 
   return (
     <div className="w-fit h-[50px] min-h-[160.25px] flex flex-col items-center justify-center">
-      <div className="flex md:gap-[1.5rem] items-baseline justify-center mb-[1.5rem]">
+      <div className="flex gap-[0.75rem] md:gap-[1.5rem] items-baseline justify-center mb-[1.5rem]">
         {UNITS.map(({ key, label, colorClass }) => (
           <div
             key={key}
@@ -62,12 +62,12 @@ function TimeDeadline() {
           >
             <div
               style={{ fontVariantNumeric: "tabular-nums" }}
-              className={`text-[40px] md:text-[64px]leading-none font-bold font-[700] tabular-nums ${colorClass}`}
+              className={`text-[45px] md:text-[64px]leading-none font-bold font-[700] tabular-nums ${colorClass}`}
             >
               {format(timeLeft[key])}
             </div>
             <div
-              className={`text-[10px] md:text-[16px] font-normal font-[400] md:mt-1 ${colorClass}`}
+              className={`text-[12px] md:text-[16px] font-normal font-[400] md:mt-1 ${colorClass}`}
             >
               {label}
             </div>

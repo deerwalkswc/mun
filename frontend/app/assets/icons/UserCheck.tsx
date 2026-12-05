@@ -11,7 +11,7 @@ function UserCheck({ className = "" }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-label="Verified user"
-      className={`w-3.75 h-3.25 md:w-5 md:h-4.5 text-white ${className}`}
+      className={`w-4 h-3.75 md:w-5 md:h-4.5 text-white ${className}`}
     >
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
       <circle cx="9" cy="7" r="4" />
