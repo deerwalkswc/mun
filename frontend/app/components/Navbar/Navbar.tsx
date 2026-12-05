@@ -32,8 +32,6 @@ function Navbar() {
           <MUNLogo className="max-sm:w-12.5 max-sm:h-10" />
         </Link>
       </div>
-
-      {/* Right side: Desktop Nav + NavbarButton + Mobile Hamburger */}
       <div className="flex items-center gap-3 md:gap-13">
         <nav className="text-sm text-white font-bold gap-8 w-max hidden md:flex">
           <Link href="/">Home</Link>

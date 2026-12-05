@@ -11,7 +11,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`h-full antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`h-full overflow-x-clip antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Navbar />
         {children}
