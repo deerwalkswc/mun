@@ -31,7 +31,7 @@ export default function OrganizerPage() {
         {/* Organization Badges */}
         <div
           className="
-            -mt-[1.15rem] mb-12
+            mt-2 mb-10
             flex flex-wrap items-center gap-3.5
 
             max-[56rem]:mt-0
