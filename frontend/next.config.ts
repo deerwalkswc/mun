@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // `next dev` sets it to "development", so no .env file is needed.
 // Production is served from /mun_4.0; local dev is served from /.
 const isProd = process.env.NODE_ENV === "production";
-const basePath = isProd ? "/mun_4.0" : "";
+const basePath = isProd ? "/mun" : "";
 
 const nextConfig: NextConfig = {
   output: "export",
