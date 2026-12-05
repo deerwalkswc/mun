@@ -109,7 +109,10 @@ export default function EditionCard({
         </div>
       </article>
 
-      <section className="mt-[1.25rem]" aria-label={`${edition.title} glimpses`}>
+      <section
+        className="mt-[1.25rem]"
+        aria-label={`${edition.title} glimpses`}
+      >
         <div className="mb-[1rem] flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-[1rem]">
           <h3 className="flex items-center gap-[0.5rem] text-sm font-bold text-[#0B2E6B] sm:text-[1rem]">
             <span className="h-[0.5rem] w-[0.5rem] rounded-full bg-[#39BDF5]" />

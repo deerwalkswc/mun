@@ -1,4 +1,3 @@
-
 type GalleryItemProps = {
   title: string;
   image: string;
@@ -17,12 +16,8 @@ function GalleryItem({ title, image, description }: GalleryItemProps) {
       </div>
 
       <div className="p-5">
-        <h3 className="mb-2 text-xl font-bold text-[#0B2E6B]">
-          {title}
-        </h3>
-        <p className="text-sm leading-6 text-slate-600">
-          {description}
-        </p>
+        <h3 className="mb-2 text-xl font-bold text-[#0B2E6B]">{title}</h3>
+        <p className="text-sm leading-6 text-slate-600">{description}</p>
       </div>
     </article>
   );
@@ -41,8 +36,8 @@ export default function Gallery() {
         </h2>
 
         <p className="mb-10 max-w-2xl leading-7 text-slate-600">
-          A collection of moments, experiences, and memories
-          from our DeerMUN journey.
+          A collection of moments, experiences, and memories from our DeerMUN
+          journey.
         </p>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,4 +1,3 @@
-
 const statistics = [
   {
     label: "EDITIONS",
@@ -22,7 +21,6 @@ export default function Statistics() {
   return (
     <section className="bg-[#F8FCFF] px-6 py-16 md:px-12">
       <div className="mx-auto max-w-7xl">
-
         <p className="mb-3 text-sm font-bold tracking-widest text-[#1E63D6]">
           OUR IMPACT
         </p>
@@ -32,7 +30,6 @@ export default function Statistics() {
         </h2>
 
         <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-
           {statistics.map((item) => (
             <div
               key={item.label}
@@ -47,7 +44,6 @@ export default function Statistics() {
               </p>
             </div>
           ))}
-
         </div>
       </div>
     </section>

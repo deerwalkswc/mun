@@ -1,4 +1,3 @@
-
 import OrganizerHero from "./OrganizerHero";
 import TeamSection from "./OrganizerTeamSection";
 import { teamSections } from "./OrganizerTeamData";
@@ -68,7 +67,6 @@ export default function OrganizerPage() {
               <circle cx="8" cy="8" r="6" />
               <path d="m5.5 8 1.7 1.7L10.8 6" />
             </svg>
-
             Accredited Student Secretariat
           </span>
 
@@ -99,17 +97,13 @@ export default function OrganizerPage() {
               <path d="M13 6.7c0 3.2-5 7.3-5 7.3S3 9.9 3 6.7a5 5 0 1 1 10 0Z" />
               <circle cx="8" cy="6.5" r="1.5" />
             </svg>
-
             Kathmandu Valley Directorate
           </span>
         </div>
 
         {/* Organizer Sections */}
         {teamSections.map((section) => (
-          <TeamSection
-            key={section.id}
-            section={section}
-          />
+          <TeamSection key={section.id} section={section} />
         ))}
       </div>
     </main>
