@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 // `next build` (GitHub Pages) sets NODE_ENV=production automatically and
 // `next dev` sets it to "development", so no .env file is needed.
-// Production is served from /mun_4.0; local dev is served from /.
+// Production is served from /mun; local dev is served from /.
 const isProd = process.env.NODE_ENV === "production";
 const basePath = isProd ? "/mun" : "";
 
