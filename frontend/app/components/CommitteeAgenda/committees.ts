@@ -3,6 +3,7 @@ import ecofinLogo from "../../assets/icons/ecofin.svg";
 import unscLogo from "../../assets/icons/unsc.svg";
 import unhrcLogo from "../../assets/icons/unhrc.svg";
 import unepLogo from "../../assets/icons/unep.svg";
+import unicefLogo from "../../assets/icons/unicef.svg";
 
 export type Committee = {
   id: string;
@@ -68,7 +69,7 @@ export const committees: Committee[] = [
       "Protecting Education Infrastructure & Preventing Child Recruitment in Active Conflict Zones",
     description:
       "Addresses safe school protocols, humanitarian aid corridors for displaced youth, and post-conflict rehabilitation frameworks.",
-    logo: ecofinLogo,
+    logo: unicefLogo,
   },
   {
     id: "un-women",
