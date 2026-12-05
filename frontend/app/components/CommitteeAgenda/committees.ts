@@ -4,6 +4,7 @@ import unscLogo from "../../assets/icons/unsc.svg";
 import unhrcLogo from "../../assets/icons/unhrc.svg";
 import unepLogo from "../../assets/icons/unep.svg";
 import unicefLogo from "../../assets/icons/unicef.svg";
+import unwomenLogo from "../../assets/icons/unwomen.svg";
 
 export type Committee = {
   id: string;
@@ -80,7 +81,7 @@ export const committees: Committee[] = [
       "Closing the Algorithmic Gender Gap & Combating Technology-Facilitated Gender-Based Violence",
     description:
       "Examines bias in automated credit and hiring systems, digital safety standards, and equitable access to emerging tech.",
-    logo: ecofinLogo,
+    logo: unwomenLogo,
   },
   {
     id: "ipc",
