@@ -1,8 +1,8 @@
 """initial schema
 
-Revision ID: de731b02c3c5
+Revision ID: a73c9f81263f
 Revises:
-Create Date: 2026-12-04 14:02:59.808163
+Create Date: 2026-12-05 14:07:41.313134
 
 """
 
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = "de731b02c3c5"
+revision: str = "a73c9f81263f"
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
