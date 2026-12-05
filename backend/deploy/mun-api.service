@@ -1,0 +1,19 @@
+[Unit]
+Description=DWIT MUN API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Change User, Group, WorkingDirectory, EnvironmentFile, and ExecStart
+# if the clone on the VPS is not /opt/mun.
+Type=simple
+User=mun
+Group=mun
+WorkingDirectory=/opt/mun/backend
+EnvironmentFile=/opt/mun/backend/.env
+ExecStart=/opt/mun/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

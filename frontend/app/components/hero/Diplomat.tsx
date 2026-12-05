@@ -3,7 +3,7 @@ import React from "react";
 const Diplomat = () => {
   return (
     <div
-      className=" w-[19rem] h-[1.5rem] lg:w-[25rem] lg:h-[2rem] bottom-[24px] flex items-center justify-center flex bg-white rounded-full 
+      className=" w-[19rem] h-[1.5rem] md:w-[25rem] md:h-[2rem] bottom-[24px] flex items-center justify-center flex bg-white rounded-full 
     font-bold font-[700]]  gap-[10px]"
     >
       <span className="h-2 w-2 shrink-0 rounded-full bg-[#FCD34D]"></span>

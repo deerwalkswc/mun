@@ -42,7 +42,14 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # Baked into the static export at build time. Set these under
+      # Settings → Secrets and variables → Actions → Variables:
+      #   NEXT_PUBLIC_API_BASE_URL      (e.g. https://tartarus.<tailnet>.ts.net)
+      #   NEXT_PUBLIC_TURNSTILE_SITE_KEY (Cloudflare Turnstile site key)
       - name: Build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
 
       # Pages-only steps: skipped on every branch except main.

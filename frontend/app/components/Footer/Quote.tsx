@@ -2,8 +2,8 @@ import React from 'react'
 
 function Quote() {
   return (
-    <p className="text-[0.75rem] leading-5 text-[#D7EAFE]">
-      Timeless Diplomacy. Shaping Tomorrow.
+    <p className="text-[16px] leading-5 text-[#D7EAFE]">
+      "Sparking Conversations, Shaping Tomorrow"
     </p>
   )
 }
