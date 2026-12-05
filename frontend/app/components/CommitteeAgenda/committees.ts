@@ -46,25 +46,36 @@ export const committees: Committee[] = [
     logo: ecofinLogo,
   },
   {
-    id: "disec",
-    name: "DIESEC",
-    fullName: "Disarmament & International Security",
-    level: "Intermediate \u2022 Single",
+    id: "unep",
+    name: "UNEP",
+    fullName: "United Nations Environment Programme",
+    level: "Beginner / Intermediate",
     agenda:
-      "Autonomous Weapon Systems & Algorithmic Warfare Non-Proliferation",
+      "Governing Deep-Sea Mining & Protecting Marine Biodiversity Beyond National Jurisdiction",
     description:
-      "Deliberating treaty limits on AI-driven munitions, lethal autonomous target acquisition, and humanitarian safeguards.",
+      "Evaluates environmental impact thresholds, seabed resource extraction moratoria, and equitable benefit-sharing frameworks.",
     logo: ecofinLogo,
   },
   {
-    id: "unodc",
-    name: "UNODC",
-    fullName: "UN Office on Drugs and Crime",
-    level: "Intermediate \u2022 Single",
+    id: "unicef",
+    name: "UNICEF",
+    fullName: "United Nations Children's Fund",
+    level: "Beginner / Intermediate",
     agenda:
-      "Combating Synthetic Drug Trafficking & Transnational Darknet Laundering",
+      "Protecting Education Infrastructure & Preventing Child Recruitment in Active Conflict Zones",
     description:
-      "Formulating joint interdiction standards, cryptocurrency financial forensics, and cross- border police cooperations.",
+      "Addresses safe school protocols, humanitarian aid corridors for displaced youth, and post-conflict rehabilitation frameworks.",
+    logo: ecofinLogo,
+  },
+  {
+    id: "un-women",
+    name: "UN Women",
+    fullName: "United Nations Entity for Gender Equality and the Empowerment of Women",
+    level: "Beginner / Intermediate",
+    agenda:
+      "Closing the Algorithmic Gender Gap & Combating Technology-Facilitated Gender-Based Violence",
+    description:
+      "Examines bias in automated credit and hiring systems, digital safety standards, and equitable access to emerging tech.",
     logo: ecofinLogo,
   },
   {
