@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Register from "../section/Register";
+import Register from "../../section/Register";
 
 export const metadata: Metadata = {
   title: "Registration | MUN 4.0",
