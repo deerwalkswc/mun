@@ -21,7 +21,11 @@ import {
 import PaymentDetails from "./PaymentDetails";
 import TermsAgree from "./TermsAgree";
 import TurnstileWidget, { resetTurnstile } from "./TurnstileWidget";
-import { experienceOptions, gradeOptions } from "./registerOptions";
+import {
+  dietaryOptions,
+  experienceOptions,
+  gradeOptions,
+} from "./registerOptions";
 
 type SubmitState = "idle" | "loading" | "error";
 
@@ -352,7 +356,7 @@ export default function RegisterForm() {
               required
               maxLength={100}
               autoComplete="tel"
-              placeholder="+977 98XXXXXXXX"
+              placeholder=""
               className={inputClass(!!fieldErrors.contact)}
               {...invalidProps("contact")}
             />
@@ -496,14 +500,22 @@ export default function RegisterForm() {
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-6">
           <FormField id="dietaryRequirements" label="Dietary Requirements">
-            <input
+            <select
               id="dietaryRequirements"
               name="dietaryRequirements"
-              type="text"
-              maxLength={500}
-              placeholder="e.g. Vegetarian, Non-Vegetarian"
-              className={inputClass()}
-            />
+              defaultValue=""
+              className={selectClass()}
+              style={selectChevronStyle}
+            >
+              <option value="" disabled>
+                Select dietary preference
+              </option>
+              {dietaryOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
           </FormField>
 
           <FormField
@@ -521,7 +533,7 @@ export default function RegisterForm() {
               maxLength={10}
               pattern="[0-9]{10}"
               title="Enter a 10-digit phone number"
-              placeholder="98XXXXXXXX"
+              placeholder=""
               className={inputClass(!!fieldErrors.emergencyContact)}
               {...invalidProps("emergencyContact")}
             />

@@ -12,3 +12,5 @@ export const experienceOptions = [
   "3–5 conferences",
   "5+ conferences",
 ] as const;
+
+export const dietaryOptions = ["Vegetarian", "Non-Vegetarian"] as const;
