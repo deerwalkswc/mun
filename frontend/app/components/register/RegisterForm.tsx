@@ -1,21 +1,15 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useState,
-  type FocusEvent,
-  type FormEvent,
-} from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import MUNLogo from "@/app/assets/icons/MUNLogo";
 import UserPlus from "@/app/assets/icons/UserPlus";
 import {
-  ApiError,
   TURNSTILE_SITE_KEY,
   createRegistration,
   getCommittees,
   type Committee,
 } from "@/app/lib";
+import { withBasePath } from "@/app/utils/withBasePath";
 import {
   FieldError,
   FormField,
@@ -27,9 +21,13 @@ import {
 import PaymentDetails from "./PaymentDetails";
 import TermsAgree from "./TermsAgree";
 import TurnstileWidget, { resetTurnstile } from "./TurnstileWidget";
-import { experienceOptions, gradeOptions } from "./registerOptions";
+import {
+  dietaryOptions,
+  experienceOptions,
+  gradeOptions,
+} from "./registerOptions";
 
-type SubmitState = "idle" | "loading" | "success" | "error";
+type SubmitState = "idle" | "loading" | "error";
 
 type ChoiceName = "firstChoice" | "secondChoice" | "thirdChoice";
 
@@ -82,7 +80,7 @@ const validators: Record<FieldName, (value: string) => string | undefined> = {
   firstChoice: (v) => (v ? undefined : "Select your 1st choice."),
   secondChoice: (v) => (v ? undefined : "Select your 2nd choice."),
   thirdChoice: (v) => (v ? undefined : "Select your 3rd choice."),
-  participationReason: (v) => undefined,
+  participationReason: () => undefined,
   emergencyContact: (v) => {
     if (!v) return "Enter an emergency contact number.";
     if (!/^[0-9]{10}$/.test(v)) return "Enter a 10-digit phone number.";
@@ -91,27 +89,38 @@ const validators: Record<FieldName, (value: string) => string | undefined> = {
   terms: (v) => (v ? undefined : "You must agree to the Terms & Conditions."),
 };
 
-function isFieldName(name: string): name is FieldName {
-  return name in validators;
-}
+type CommitteeChoices = Record<ChoiceName, string>;
 
-type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-
-function readControlValue(target: FormControl) {
-  if (target instanceof HTMLInputElement && target.type === "checkbox") {
-    return target.checked ? "on" : "";
-  }
-  return target.value.trim();
-}
+const emptyChoices: CommitteeChoices = {
+  firstChoice: "",
+  secondChoice: "",
+  thirdChoice: "",
+};
 
 export default function RegisterForm() {
   const [committees, setCommittees] = useState<Committee[]>([]);
   const [committeesError, setCommitteesError] = useState<string | null>(null);
   const [committeesLoading, setCommitteesLoading] = useState(true);
+  const [choices, setChoices] = useState<CommitteeChoices>(emptyChoices);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+
+  function availableCommittees(forField: ChoiceName) {
+    const taken = new Set(
+      choiceFields
+        .map(([name]) => name)
+        .filter((name) => name !== forField)
+        .map((name) => choices[name])
+        .filter(Boolean),
+    );
+    return committees.filter((committee) => !taken.has(committee.id));
+  }
+
+  function handleChoiceChange(name: ChoiceName, value: string) {
+    setChoices((prev) => ({ ...prev, [name]: value }));
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -125,22 +134,11 @@ export default function RegisterForm() {
         if (!cancelled) {
           setCommittees(data);
         }
-      } catch (error) {
+      } catch {
         if (!cancelled) {
-          let message =
-            "Could not load committees. Please refresh and try again.";
-          if (error instanceof ApiError) {
-            message = error.detail;
-          } else if (
-            error instanceof DOMException &&
-            error.name === "TimeoutError"
-          ) {
-            message = "Timed out loading committees. Is the API running?";
-          } else if (error instanceof TypeError) {
-            message =
-              "Could not reach the API. Check NEXT_PUBLIC_API_BASE_URL and that the backend is running.";
-          }
-          setCommitteesError(message);
+          setCommitteesError(
+            "Could not load committees. Please refresh and try again.",
+          );
         }
       } finally {
         if (!cancelled) {
@@ -156,48 +154,9 @@ export default function RegisterForm() {
     };
   }, []);
 
-  const setFieldError = useCallback(
-    (name: keyof FieldErrors, message: string | undefined) => {
-      setFieldErrors((prev) => {
-        if (prev[name] === message) return prev;
-        const next = { ...prev };
-        if (message) {
-          next[name] = message;
-        } else {
-          delete next[name];
-        }
-        return next;
-      });
-    },
-    [],
-  );
-
-  const handleTokenChange = useCallback(
-    (token: string) => {
-      setTurnstileToken(token);
-      if (token) setFieldError("turnstile", undefined);
-    },
-    [setFieldError],
-  );
-
-  function handleFormBlur(event: FocusEvent<HTMLFormElement>) {
-    const target = event.target as unknown as FormControl;
-    if (!target.name || !isFieldName(target.name)) return;
-    setFieldError(
-      target.name,
-      validators[target.name](readControlValue(target)),
-    );
-  }
-
-  function handleFormChange(event: FormEvent<HTMLFormElement>) {
-    const target = event.target as unknown as FormControl;
-    if (!target.name || !isFieldName(target.name)) return;
-    if (!fieldErrors[target.name]) return;
-    setFieldError(
-      target.name,
-      validators[target.name](readControlValue(target)),
-    );
-  }
+  const handleTokenChange = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   function invalidProps(name: FieldName) {
     return {
@@ -224,9 +183,9 @@ export default function RegisterForm() {
       participationReason: get("participationReason"),
       dietaryRequirements: get("dietaryRequirements"),
       emergencyContact: get("emergencyContact"),
-      firstChoice: get("firstChoice"),
-      secondChoice: get("secondChoice"),
-      thirdChoice: get("thirdChoice"),
+      firstChoice: choices.firstChoice,
+      secondChoice: choices.secondChoice,
+      thirdChoice: choices.thirdChoice,
     };
 
     const lookup: Record<FieldName, string> = {
@@ -250,6 +209,21 @@ export default function RegisterForm() {
       if (message) errors[name] = message;
     });
 
+    const chosen = [
+      values.firstChoice,
+      values.secondChoice,
+      values.thirdChoice,
+    ].filter(Boolean);
+    if (
+      chosen.length === 3 &&
+      new Set(chosen).size !== chosen.length &&
+      !errors.firstChoice &&
+      !errors.secondChoice &&
+      !errors.thirdChoice
+    ) {
+      errors.thirdChoice = "Committee preferences must be different.";
+    }
+
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
       errors.turnstile = "Please complete the verification.";
     }
@@ -266,11 +240,7 @@ export default function RegisterForm() {
           (errors.turnstile
             ? document.getElementById("turnstile-field")
             : null);
-        if (!target) return;
-        const rect = target.getBoundingClientRect();
-        if (rect.top < 0 || rect.bottom > window.innerHeight) {
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
       });
       return;
     }
@@ -287,21 +257,21 @@ export default function RegisterForm() {
       });
 
       form.reset();
+      setChoices(emptyChoices);
       setTurnstileToken("");
       resetTurnstile();
-      setSubmitState("success");
-      setSubmitMessage(
-        "Registration submitted successfully. Payment details will be emailed to you.",
+      setSubmitState("idle");
+      setSubmitMessage(null);
+      window.open(
+        withBasePath("/register/success"),
+        "_blank",
+        "noopener,noreferrer",
       );
-    } catch (error) {
+    } catch {
       resetTurnstile();
       setTurnstileToken("");
       setSubmitState("error");
-      setSubmitMessage(
-        error instanceof ApiError
-          ? error.detail
-          : "Registration failed. Please try again.",
-      );
+      setSubmitMessage("Couldn't send. Please try again.");
     }
   }
 
@@ -309,8 +279,6 @@ export default function RegisterForm() {
     <section className="relative z-1 w-full px-4 pt-6 sm:px-5 sm:pt-8 md:px-6 md:pt-10 lg:px-8">
       <form
         onSubmit={handleSubmit}
-        onBlur={handleFormBlur}
-        onChange={handleFormChange}
         noValidate
         className="relative w-full overflow-hidden rounded-2xl border border-[#D6E4F0] bg-white px-4 py-7 shadow-[0_0.75rem_2rem_rgba(4,48,107,0.08)] sm:px-6 sm:py-9 md:px-8 md:py-10 lg:px-10"
       >
@@ -388,7 +356,7 @@ export default function RegisterForm() {
               required
               maxLength={100}
               autoComplete="tel"
-              placeholder="+977 98XXXXXXXX"
+              placeholder=""
               className={inputClass(!!fieldErrors.contact)}
               {...invalidProps("contact")}
             />
@@ -484,7 +452,10 @@ export default function RegisterForm() {
                   id={name}
                   name={name}
                   required
-                  defaultValue=""
+                  value={choices[name]}
+                  onChange={(event) =>
+                    handleChoiceChange(name, event.target.value)
+                  }
                   disabled={committeesLoading || committees.length === 0}
                   aria-label={placeholder}
                   className={selectClass(!!fieldErrors[name])}
@@ -494,7 +465,7 @@ export default function RegisterForm() {
                   <option value="" disabled>
                     {committeesLoading ? "Loading..." : placeholder}
                   </option>
-                  {committees.map((committee) => (
+                  {availableCommittees(name).map((committee) => (
                     <option
                       key={`${name}-${committee.id}`}
                       value={committee.id}
@@ -529,14 +500,22 @@ export default function RegisterForm() {
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-6">
           <FormField id="dietaryRequirements" label="Dietary Requirements">
-            <input
+            <select
               id="dietaryRequirements"
               name="dietaryRequirements"
-              type="text"
-              maxLength={500}
-              placeholder="e.g. Vegetarian, Non-Vegetarian"
-              className={inputClass()}
-            />
+              defaultValue=""
+              className={selectClass()}
+              style={selectChevronStyle}
+            >
+              <option value="" disabled>
+                Select dietary preference
+              </option>
+              {dietaryOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
           </FormField>
 
           <FormField
@@ -554,7 +533,7 @@ export default function RegisterForm() {
               maxLength={10}
               pattern="[0-9]{10}"
               title="Enter a 10-digit phone number"
-              placeholder="98XXXXXXXX"
+              placeholder=""
               className={inputClass(!!fieldErrors.emergencyContact)}
               {...invalidProps("emergencyContact")}
             />
@@ -579,12 +558,8 @@ export default function RegisterForm() {
 
         {submitMessage ? (
           <p
-            role="status"
-            className={`mt-5 rounded-lg px-3 py-2 text-center text-[0.8125rem] ${
-              submitState === "success"
-                ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border border-red-200 bg-red-50 text-red-700"
-            }`}
+            role="alert"
+            className="mt-5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-center text-[0.8125rem] text-red-700"
           >
             {submitMessage}
           </p>
