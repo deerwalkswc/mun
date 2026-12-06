@@ -18,7 +18,7 @@ export default function Description() {
       leading-4.5 tracking-[2.4px] items-center uppercase
       max-sm:text-[11px] max-sm:tracking-[2px]"
         >
-          ABOUT DEERMUN
+          ABOUT DEERWALK MUN
         </span>
       </div>
 

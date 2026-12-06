@@ -31,13 +31,7 @@ export function FormLabel({
   );
 }
 
-export function FieldError({
-  id,
-  message,
-}: {
-  id: string;
-  message?: string;
-}) {
+export function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
 
   return (

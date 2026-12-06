@@ -38,7 +38,7 @@ function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 z-40 flex w-full max-w-[100vw] items-center justify-between bg-[#020E2A]/34 px-3 py-2 backdrop-blur-xs max-md:h-15 md:h-20 md:px-16 md:py-4">
+      <nav className="fixed top-0 left-0 z-40 flex w-full max-w-[100vw] items-center justify-between bg-[#020E2A]/34 px-3 py-2 backdrop-blur-xs max-md:h-15 md:h-20 md:px-16 md:py-4">
         <div>
           <Link href="/">
             <MUNLogo className="max-sm:w-12.5 max-sm:h-10" />
@@ -49,7 +49,7 @@ function Navbar() {
           <nav className="text-[14px] md:text-[18px] text-white font-bold gap-12 w-max hidden md:flex">
             <Link href="/">Home</Link>
             {/* <Link href="/legacy">Legacy</Link> */}
-            {/* <Link href="/organizers">Organizers</Link> */}
+            <Link href="/organizers">Organizers</Link>
           </nav>
 
           <div className="hidden md:block">
@@ -80,7 +80,7 @@ function Navbar() {
             </svg>
           </button>
         </div>
-      </header>
+      </nav>
 
       {/* Backdrop Overlay */}
       {isOpen && (
