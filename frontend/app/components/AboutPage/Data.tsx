@@ -45,7 +45,7 @@ max-sm:pt-4"
             leading-6 tracking-normal
             max-md:w-full max-md:h-auto max-sm:mt-1 max-sm:text-[14px]"
         >
-          7 Chambers
+          8 Chambers
         </p>
       </div>
     </div>

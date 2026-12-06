@@ -81,49 +81,9 @@ export default function MemberCard({
           >
             {member.name}
           </h3>
-
-          {/* LinkedIn Icon */}
-          {member.linkedin ? (
-            <a
-              className="
-                inline-grid h-3 w-3 shrink-0
-                cursor-pointer place-items-center
-                rounded-[0.1rem]
-                border border-[#0a66c2]
-                bg-[#0a66c2]
-                font-[Arial,sans-serif]
-                text-[0.5rem] leading-none font-bold text-white
-                no-underline
-                transition-[background] duration-[180ms]
-                hover:bg-[#004182]
-              "
-              href={member.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${member.name}'s LinkedIn profile`}
-              title={`${member.name} on LinkedIn`}
-            >
-              in
-            </a>
-          ) : (
-            <span
-              className="
-                inline-grid h-3 w-3 shrink-0
-                place-items-center rounded-[0.1rem]
-                border border-[#0a66c2]
-                bg-[#0a66c2]
-                font-[Arial,sans-serif]
-                text-[0.5rem] leading-none font-bold text-white
-              "
-              aria-label="LinkedIn profile not provided"
-              title="LinkedIn profile not provided"
-            >
-              in
-            </span>
-          )}
         </div>
 
-        <p className={roleClasses}>{member.role}</p>
+        {member.role && <p className={roleClasses}>{member.role}</p>}
 
         {member.description && (
           <p
