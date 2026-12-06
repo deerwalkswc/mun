@@ -81,15 +81,9 @@ const departmentLeads = [
     portrait: "/organizers/portraits/sworup-rijal.svg",
   },
   {
-    id: "bistrit-pandey-pr",
-    name: "Bistrit Pandey",
-    role: "USG of PR & Marketing",
-    portrait: "https://enkoki.github.io/static_images/mun27/Bistrit_Pandey.jpg",
-  },
-  {
     id: "abiral-shrestha-pr",
     name: "Abiral Shrestha",
-    role: "USG of PR & Marketing",
+    role: "Head of PR & Marketing",
     portrait:
       "https://enkoki.github.io/static_images/deerhack26/volunteers/Abiral%20Shrestha.jpg",
   },
@@ -108,7 +102,7 @@ const departmentLeads = [
   {
     id: "vizar-panta-outreach",
     name: "Vizar Panta",
-    role: "USG of Outreach",
+    role: "Head of Outreach",
     portrait: "https://enkoki.github.io/static_images/mun27/vizar-panta.jpg",
   },
 ] satisfies TeamMember[];

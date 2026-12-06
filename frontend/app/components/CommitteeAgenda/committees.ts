@@ -1,8 +1,6 @@
 import type { StaticImageData } from "next/image";
-import ecofinLogo from "../../assets/icons/ecofin.svg";
 import unscLogo from "../../assets/icons/unsc.svg";
 import unhrcLogo from "../../assets/icons/unhrc.svg";
-import unepLogo from "../../assets/icons/unep.svg";
 import unicefLogo from "../../assets/icons/unicef.svg";
 import unwomenLogo from "../../assets/icons/unwomen.svg";
 import ipcLogo from "../../assets/icons/ipc.svg";
@@ -12,87 +10,82 @@ export type Committee = {
   name: string;
   fullName: string;
   level: string;
-  agenda: string;
   description: string;
   logo: StaticImageData;
 };
 
 export const committees: Committee[] = [
   {
-    id: "unsc",
-    name: "UNSC",
-    fullName: "United Nations Security Counsil",
-    level: "Advanced",
-    agenda:
-      "Mitigating Asymetric Chokepoint Threats & Maritime Security in Contested Waters",
-    description:
-      "Address vulnerabolities in commercial corridors, soverign transit rights under UNCLOS, and crisis intercention protocols.",
-    logo: unscLogo,
-  },
-  {
     id: "unhrc",
     name: "UNHRC",
     fullName: "United Nations Human Rights Council",
-    level: "Intermediate \u2022 Single",
-    agenda:
-      "Safeguarding Digital Habeas Corpus: Regulating Commercial Spyware & Mass Surveillance",
+    level: "Beginner",
     description:
-      "Formulates international frameworks regulating zero-click surveillance tech, digital privacy infractions, and journalist safety.",
+      "Addresses international human rights concerns, digital privacy, freedom of expression, surveillance, and the protection of vulnerable communities.",
     logo: unhrcLogo,
-  },
-  {
-    id: "ecofin",
-    name: "ECOFIN",
-    fullName: "Economic & Financial Committee",
-    level: "Beginner / Intermediate",
-    agenda:
-      "Restructuring Sovereign Debt Distress in Developing & Frontier Markets",
-    description:
-      "Examines debt servicing burdens, conditional liquidity windows, and transparent debt-for-climate swap mechanisms.",
-    logo: ecofinLogo,
-  },
-  {
-    id: "unep",
-    name: "UNEP",
-    fullName: "United Nations Environment Programme",
-    level: "Beginner / Intermediate",
-    agenda:
-      "Governing Deep-Sea Mining & Protecting Marine Biodiversity Beyond National Jurisdiction",
-    description:
-      "Evaluates environmental impact thresholds, seabed resource extraction moratoria, and equitable benefit-sharing frameworks.",
-    logo: unepLogo,
   },
   {
     id: "unicef",
     name: "UNICEF",
     fullName: "United Nations Children's Fund",
-    level: "Beginner / Intermediate",
-    agenda:
-      "Protecting Education Infrastructure & Preventing Child Recruitment in Active Conflict Zones",
+    level: "Beginner",
     description:
-      "Addresses safe school protocols, humanitarian aid corridors for displaced youth, and post-conflict rehabilitation frameworks.",
+      "Focuses on child protection, access to quality education, healthcare, humanitarian assistance, and the welfare of children in conflict-affected regions.",
     logo: unicefLogo,
+  },
+  {
+    id: "undrr",
+    name: "UNDRR",
+    fullName: "United Nations Office for Disaster Risk Reduction",
+    level: "Beginner",
+    description:
+      "Explores disaster preparedness, climate resilience, early warning systems, and international cooperation in reducing disaster risks.",
+    logo: unscLogo,
   },
   {
     id: "unwomen",
     name: "UN Women",
-    fullName: "United Nations Entity for Gender Equality and the Empowerment of Women",
-    level: "Beginner / Intermediate",
-    agenda:
-      "Closing the Algorithmic Gender Gap & Combating Technology-Facilitated Gender-Based Violence",
+    fullName:
+      "United Nations Entity for Gender Equality and the Empowerment of Women",
+    level: "Beginner",
     description:
-      "Examines bias in automated credit and hiring systems, digital safety standards, and equitable access to emerging tech.",
+      "Addresses gender equality, women's political and economic empowerment, gender-based violence, and the protection of women's rights.",
     logo: unwomenLogo,
   },
   {
-    id: "ipc",
-    name: "IPC",
-    fullName: "International Press Corps",
-    level: "Specialized",
-    agenda:
-      "Investigative War Reporting, Editorial Accountability & Live Briefings",
+    id: "unsc",
+    name: "UNSC",
+    fullName: "United Nations Security Council",
+    level: "Advanced",
     description:
-      "Operating beyond national delegations, journalists interrogate evolving negotiations and hold diplomatic blocs accountable.",
+      "Debates international peace and security, armed conflicts, geopolitical tensions, sanctions, and mechanisms for conflict resolution.",
+    logo: unscLogo,
+  },
+  {
+    id: "unodc",
+    name: "UNODC",
+    fullName: "United Nations Office on Drugs and Crime",
+    level: "Intermediate",
+    description:
+      "Examines transnational organized crime, drug trafficking, cybercrime, corruption, human trafficking, and international law enforcement cooperation.",
+    logo: unscLogo,
+  },
+  {
+    id: "fpn",
+    name: "FPN",
+    fullName: "Federal Parliament of Nepal",
+    level: "Intermediate",
+    description:
+      "Simulates Nepal's federal legislative proceedings, focusing on national policymaking, parliamentary debate, governance, and constitutional responsibilities.",
+    logo: unscLogo,
+  },
+  {
+    id: "ip",
+    name: "IP",
+    fullName: "International Press",
+    level: "Specialized",
+    description:
+      "Operating beyond national delegations, journalists investigate ongoing negotiations, report on committee proceedings, and hold diplomatic blocs accountable.",
     logo: ipcLogo,
   },
 ];
