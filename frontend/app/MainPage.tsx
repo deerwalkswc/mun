@@ -8,9 +8,9 @@ function MainPage() {
   return (
     <>
       <HeroPage />
-      {/* <AboutTheMun /> */}
+      <AboutTheMun />
       <CommitteAgenda />
-      {/* <Sponsors /> */}
+      <Sponsors /> 
     </>
   );
 }
