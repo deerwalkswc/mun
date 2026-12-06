@@ -262,11 +262,8 @@ export default function RegisterForm() {
       resetTurnstile();
       setSubmitState("idle");
       setSubmitMessage(null);
-      window.open(
-        withBasePath("/register/success"),
-        "_blank",
-        "noopener,noreferrer",
-      );
+      // Same-tab redirect: browsers block window.open() after async fetch.
+      window.location.assign(withBasePath("/register/success"));
     } catch {
       resetTurnstile();
       setTurnstileToken("");
