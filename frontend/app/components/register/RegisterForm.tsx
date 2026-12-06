@@ -70,8 +70,8 @@ const validators: Record<FieldName, (value: string) => string | undefined> = {
     if (digits.length < 10) {
     return "Contact number must have at least 10 digits.";
   }
-  if (digits.length > 15) {
-    return "Contact number can't have more than 15 digits.";
+  if (digits.length > 10) {
+    return "Contact number can't have more than 10 digits.";
   }
     return undefined;
   },
