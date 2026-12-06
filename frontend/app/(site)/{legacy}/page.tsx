@@ -1,4 +1,4 @@
-import Legacy from "../legacypage";
+import Legacy from "../../legacypage";
 
 export default function LegacyPage() {
   return <Legacy />;

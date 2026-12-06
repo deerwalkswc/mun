@@ -4,9 +4,6 @@ export const gradeOptions = [
   "Grade 10",
   "Grade 11",
   "Grade 12",
-  "Undergraduate",
-  "Graduate",
-  "Other",
 ] as const;
 
 export const experienceOptions = [
@@ -15,3 +12,5 @@ export const experienceOptions = [
   "3–5 conferences",
   "5+ conferences",
 ] as const;
+
+export const dietaryOptions = ["Vegetarian", "Non-Vegetarian"] as const;
