@@ -68,11 +68,11 @@ const validators: Record<FieldName, (value: string) => string | undefined> = {
     if (!v) return "Enter your contact number.";
     const digits = v.replace(/\D/g, "");
     if (digits.length < 10) {
-    return "Contact number must have at least 10 digits.";
-  }
-  if (digits.length > 10) {
-    return "Contact number can't have more than 10 digits.";
-  }
+      return "Contact number must have at least 10 digits.";
+    }
+    if (digits.length > 10) {
+      return "Contact number can't have more than 10 digits.";
+    }
     return undefined;
   },
   institution: (v) => (v ? undefined : "Enter your school or college name."),
@@ -82,8 +82,7 @@ const validators: Record<FieldName, (value: string) => string | undefined> = {
   firstChoice: (v) => (v ? undefined : "Select your 1st choice."),
   secondChoice: (v) => (v ? undefined : "Select your 2nd choice."),
   thirdChoice: (v) => (v ? undefined : "Select your 3rd choice."),
-  participationReason: (v) =>
-    undefined,
+  participationReason: (v) => undefined,
   emergencyContact: (v) => {
     if (!v) return "Enter an emergency contact number.";
     if (!/^[0-9]{10}$/.test(v)) return "Enter a 10-digit phone number.";
@@ -184,14 +183,20 @@ export default function RegisterForm() {
   function handleFormBlur(event: FocusEvent<HTMLFormElement>) {
     const target = event.target as unknown as FormControl;
     if (!target.name || !isFieldName(target.name)) return;
-    setFieldError(target.name, validators[target.name](readControlValue(target)));
+    setFieldError(
+      target.name,
+      validators[target.name](readControlValue(target)),
+    );
   }
 
   function handleFormChange(event: FormEvent<HTMLFormElement>) {
     const target = event.target as unknown as FormControl;
     if (!target.name || !isFieldName(target.name)) return;
     if (!fieldErrors[target.name]) return;
-    setFieldError(target.name, validators[target.name](readControlValue(target)));
+    setFieldError(
+      target.name,
+      validators[target.name](readControlValue(target)),
+    );
   }
 
   function invalidProps(name: FieldName) {
@@ -490,7 +495,10 @@ export default function RegisterForm() {
                     {committeesLoading ? "Loading..." : placeholder}
                   </option>
                   {committees.map((committee) => (
-                    <option key={`${name}-${committee.id}`} value={committee.id}>
+                    <option
+                      key={`${name}-${committee.id}`}
+                      value={committee.id}
+                    >
                       {committee.code}
                     </option>
                   ))}

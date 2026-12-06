@@ -29,7 +29,7 @@ export default function CommitteAgenda() {
               </p>
             </div>
             <h2 className="mt-3 text-4xl font-bold text-[#0b2e6b] md:text-5xl">
-              Committees &amp; Agendas
+              Committees
             </h2>
           </div>
 
