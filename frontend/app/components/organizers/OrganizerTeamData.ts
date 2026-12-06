@@ -1,7 +1,7 @@
 export type TeamMember = {
   id: string;
   name: string;
-  role: string;
+  role?: string;
   portrait: string;
   description?: string;
   linkedin?: string;
@@ -78,7 +78,7 @@ const departmentLeads = [
     id: "sworup-rijal-logistics",
     name: "Sworup Rijal",
     role: "USG of Sponsorship & Logistics",
-    portrait: "/organizers/portraits/sworup-rijal.svg",
+    portrait: "https://enkoki.github.io/static_images/mun27/Sworup_Dhakal.jpg",
   },
   {
     id: "abiral-shrestha-pr",
@@ -107,6 +107,233 @@ const departmentLeads = [
   },
 ] satisfies TeamMember[];
 
+const eventOperationsTeam = [
+  {
+    id: "swornim-raj-subedi",
+    name: "Swornim Raj Subedi",
+    portrait:
+      "https://enkoki.github.io/static_images/deerhack26/volunteers/Swornim Raj Subedi.jpg",
+  },
+  {
+    id: "sushant-poudel",
+    name: "Sushant Poudel",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Sushant_Poudel.jpeg",
+  },
+  {
+    id: "anish-bikram-nembang",
+    name: "Anish Bikram Nembang",
+    portrait:
+      "https://enkoki.github.io/static_images/deerhack26/volunteers/Anish Bikram Nembang.jpg",
+  },
+  {
+    id: "sarbesh-shakya",
+    name: "Sarbesh Shakya",
+    portrait:
+      "https://enkoki.github.io/static_images/deerhack26/volunteers/Sarbesh Shakya.jpg",
+  },
+  {
+    id: "hrit-shrestha",
+    name: "Hrit Shrestha",
+    portrait:
+      "https://enkoki.github.io/static_images/deerhack26/volunteers/Hrit Shrestha.png",
+  },
+] satisfies TeamMember[];
+
+const organizersTeam = [
+  {
+    id: "aakriti-roka",
+    name: "Aakriti Roka",
+    portrait: "https://enkoki.github.io/static_images/mun27/Aakriti_Roka.jpeg",
+  },
+  {
+    id: "aashraya-bhattarai",
+    name: "Aashraya Bhattarai",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Aashraya_bhattari.jpeg",
+  },
+  {
+    id: "aastik-poudel",
+    name: "Aastik Poudel",
+    portrait: "https://enkoki.github.io/static_images/mun27/Aastik_Poudel.png",
+  },
+  {
+    id: "aryan-paudel",
+    name: "Aryan Paudel",
+    portrait: "https://enkoki.github.io/static_images/mun27/Aryan_Poudal.png",
+  },
+  {
+    id: "badal-mudiyari",
+    name: "Badal Mudiyari",
+    portrait: "https://enkoki.github.io/static_images/mun27/Badal_mudiyari.png",
+  },
+  {
+    id: "bikrant-bohora",
+    name: "Bikrant Bohora",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Bikrant_Bohora.jpeg",
+  },
+  {
+    id: "dinisha-kc",
+    name: "Dinisha KC",
+    portrait: "https://enkoki.github.io/static_images/mun27/Dinisha_KC.jpeg",
+  },
+  {
+    id: "dipana-thapa",
+    name: "Dipana Thapa",
+    portrait: "https://enkoki.github.io/static_images/mun27/dipana_thapa.jpg",
+  },
+  {
+    id: "erik-singh-bohora",
+    name: "Erik Singh Bohora",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/erik_singh_bohara.jpg",
+  },
+  {
+    id: "grishma-bhurtel",
+    name: "Grishma Bhurtel",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Grishma_Bhurtel.jpeg",
+  },
+  {
+    id: "khamsu-ongdu-sherpa",
+    name: "Khamsu Ongdu Sherpa",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Khamsu_Ongdu_Sherpa.jpg",
+  },
+  {
+    id: "medha-shrestha",
+    name: "Medha Shrestha",
+    portrait: "https://enkoki.github.io/static_images/mun27/Medha_Shrestha.jpg",
+  },
+  {
+    id: "nirupan-bhandari",
+    name: "Nirupan Bhandari",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Nirupan_Bhandari.jpg",
+  },
+  {
+    id: "nishma-lamichhane",
+    name: "Nishma Lamichhane",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Nishma_Lamichhane.jpeg",
+  },
+  {
+    id: "palisha-dangol",
+    name: "Palisha Dangol",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Palisha_Dangol.jpeg",
+  },
+  {
+    id: "pranish-dahal",
+    name: "Pranish Dahal",
+    portrait: "https://enkoki.github.io/static_images/mun27/Pranish_Dahal.jpg",
+  },
+  {
+    id: "prashish-shrestha",
+    name: "Prashish Shrestha",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Prashrish_Shrestha.jpg",
+  },
+  {
+    id: "pratap-tamang",
+    name: "Pratap Tamang",
+    portrait: "https://enkoki.github.io/static_images/mun27/pratap_tamang.jpeg",
+  },
+  {
+    id: "preshna-gautam",
+    name: "Preshna Gautam",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Preshna_Gautam.jpeg",
+  },
+  {
+    id: "salin-shrestha",
+    name: "Salin Shrestha",
+    portrait: "https://enkoki.github.io/static_images/mun27/Salin_Shrestha.png",
+  },
+  {
+    id: "sandesh-bista",
+    name: "Sandesh Bista",
+    portrait: "https://enkoki.github.io/static_images/mun27/Sandesh_Bista.png",
+  },
+  {
+    id: "sashwat-karki",
+    name: "Sashwat Karki",
+    portrait: "https://enkoki.github.io/static_images/mun27/Sashwat_Karki.jpg",
+  },
+  {
+    id: "shiwamsha-adhikary",
+    name: "Shiwamsha Adhikary",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/shiwamsha_adhikari.png",
+  },
+  {
+    id: "shreeyog-khanal",
+    name: "Shreeyog Khanal",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/shreeyog_khanal.png",
+  },
+  {
+    id: "shrijak-man-shrestha",
+    name: "Shrijak Man Shrestha",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Shrijak_Man_Shrestha.png",
+  },
+  {
+    id: "shubrat-neupane",
+    name: "Shubrat Neupane",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Shubrat_Neupane.jpeg",
+  },
+  {
+    id: "shuvan-pyakhurel",
+    name: "Shuvan Pyakhurel",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Shuvam_Pyakurel.jpg",
+  },
+  {
+    id: "srijeet-adhikari",
+    name: "Srijeet Adhikari",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Srijeet_Adhikari.jpeg",
+  },
+  {
+    id: "suravi-koirala",
+    name: "Suravi Koirala",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Suravi_Koirala.jpeg",
+  },
+  {
+    id: "sushan-shrestha",
+    name: "Sushan Shrestha",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Sushan_Shrestha.jpg",
+  },
+  {
+    id: "suvigya-jung-adhikari",
+    name: "Suvigya Jung Adhikari",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/suvigya_jung_adhikari.jpg",
+  },
+  {
+    id: "swornim-ghimire",
+    name: "Swornim Ghimire",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Swornim_Ghimire.jpeg",
+  },
+  {
+    id: "tejaswi-koirala",
+    name: "Tejaswi Koirala",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Tejaswi_Koirala.jpg",
+  },
+  {
+    id: "tshering-tenzing-sherpa",
+    name: "Tshering Tenzing Sherpa",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Tshering_Tenzing_Sherpa.png",
+  },
+] satisfies TeamMember[];
 export const teamSections = [
   {
     id: "secretariat",
@@ -125,6 +352,12 @@ export const teamSections = [
     id: "event-operations",
     eyebrow: "THE OPERATIONS TEAM",
     title: "Event Operations Team",
-    members: departmentLeads,
+    members: eventOperationsTeam,
+  },
+  {
+    id: "organizers",
+    eyebrow: "THE ORGANIZING TEAM",
+    title: "Organizers Team",
+    members: organizersTeam,
   },
 ] satisfies TeamSectionConfig[];
