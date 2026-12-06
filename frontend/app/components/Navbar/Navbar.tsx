@@ -49,7 +49,7 @@ function Navbar() {
           <nav className="text-[14px] md:text-[18px] text-white font-bold gap-12 w-max hidden md:flex">
             <Link href="/">Home</Link>
             {/* <Link href="/legacy">Legacy</Link> */}
-            {/* <Link href="/organizers">Organizers</Link>*/}
+            <Link href="/organizers">Organizers</Link>
           </nav>
 
           <div className="hidden md:block">
