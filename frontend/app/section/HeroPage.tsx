@@ -10,8 +10,8 @@ import { withBasePath } from "../utils/withBasePath";
 function HeroPage() {
   return (
     <div
-      className="w-full h-150 max-md:mt-[40px] md:h-187.75  
-    justify-center items-center flex font-generalsans flex-col 
+      className="w-full max-md:h-[calc(100vh-10vh)] min-h-[45rem] h-screen max-md:mt-[40px]
+    justify-center items-center flex font-generalsans flex-col gap-4
     bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${withBasePath("/images/hero.svg")})` }}
     >
