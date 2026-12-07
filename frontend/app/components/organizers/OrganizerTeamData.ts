@@ -59,7 +59,7 @@ const departmentLeads = [
     name: "Prasil Adhikari",
     role: "USG of Creatives & Design",
     portrait:
-      "https://enkoki.github.io/static_images/deerhack26/volunteers/Prasil%20Adhikari.jpg",
+      "https://enkoki.github.io/static_images/mun27/Prasil_Adhikari.jpeg",
   },
   {
     id: "suyog-pant-dais",
@@ -75,10 +75,10 @@ const departmentLeads = [
       "https://enkoki.github.io/static_images/deerhack26/volunteers/Luyash%20Thapa.jpg",
   },
   {
-    id: "sworup-rijal-logistics",
-    name: "Sworup Rijal",
+    id: "sworup-dhakal-logistics",
+    name: "Sworup Dhakal",
     role: "USG of Sponsorship & Logistics",
-    portrait: "https://enkoki.github.io/static_images/mun27/Sworup_Dhakal.jpg",
+    portrait: "https://enkoki.github.io/static_images/mun27/sworup.jpeg",
   },
   {
     id: "abiral-shrestha-pr",
