@@ -59,7 +59,7 @@ const departmentLeads = [
     name: "Prasil Adhikari",
     role: "USG of Creatives & Design",
     portrait:
-      "https://enkoki.github.io/static_images/deerhack26/volunteers/Prasil%20Adhikari.jpg",
+      "https://enkoki.github.io/static_images/mun27/Prasil_Adhikari.jpeg",
   },
   {
     id: "suyog-pant-dais",
