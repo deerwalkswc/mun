@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function ClosingBanner() {
   return (
     <section className="mx-auto w-full max-w-[75rem] px-4 pb-[5.5rem] sm:px-[2.25rem]">
@@ -19,13 +20,13 @@ export default function ClosingBanner() {
           </p>
         </div>
 
-        <a
+        <Link
           href="/register"
           className="relative z-10 inline-flex items-center justify-center gap-[0.5rem] justify-self-start whitespace-nowrap rounded-full bg-[#0B2E6B] px-[1.5rem] py-[0.75rem] text-[0.625rem] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0.25rem_0.75rem_rgba(0,0,0,0.18)] transition-colors hover:bg-[#071F4B] lg:justify-self-end"
         >
           REGISTER FOR MUN 4.0
           <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </section>
   );
