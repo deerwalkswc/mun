@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import placeholderLogo from "../../assets/icons/ecofin.svg";
+import placeholderLogo from "../../assets/icons/ecofin.webp";
 
 export type Sponsor = {
   id: string;
