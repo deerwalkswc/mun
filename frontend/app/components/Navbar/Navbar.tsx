@@ -132,7 +132,7 @@ function Navbar() {
           >
             Home
           </Link>
-          {/* <Link
+          <Link
             href="/legacy"
             tabIndex={isOpen ? 0 : -1}
             onClick={() => setIsOpen(false)}
@@ -140,7 +140,6 @@ function Navbar() {
           >
             Legacy
           </Link>
-          */}
           <Link
             href="/organizers"
             tabIndex={isOpen ? 0 : -1}
