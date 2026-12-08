@@ -1,7 +1,14 @@
+import { withBasePath } from "@/app/utils/withBasePath";
+
+const BG_IMAGE = withBasePath("/legacy/bg.svg");
+
 export default function LegacyHeader() {
   return (
     <>
-      <section className="relative h-[22rem] w-full overflow-hidden bg-[url('/legacy/bg.svg')] bg-cover bg-center">
+      <section
+        className="relative h-[22rem] w-full overflow-hidden bg-cover bg-center"
+        style={{ backgroundImage: `url(${BG_IMAGE})` }}
+      >
         <div className="absolute left-4 top-[6.5rem] flex h-[1.8125rem] items-center gap-[0.625rem] rounded-full bg-white px-[0.875rem] shadow-[0_0.125rem_0.5rem_rgba(4,48,107,0.08)] sm:left-[2.25rem] sm:px-[1.125rem] lg:left-[4.75rem]">
           <span className="h-[0.625rem] w-[0.625rem] shrink-0 rounded-full bg-[#FFD33D]" />
           <p className="whitespace-nowrap text-[0.6875rem] font-bold uppercase leading-none tracking-[0.06em] text-[#1E63D6]">
