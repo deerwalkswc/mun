@@ -3,7 +3,7 @@ import MainCard from "../components/CommitteeAgenda/MainCard";
 import releaseIcon from "../assets/icons/verified.svg";
 import { withBasePath } from "../utils/withBasePath";
 
-const BG_IMAGE = withBasePath("/images/committee-bg.svg");
+const BG_IMAGE = withBasePath("/images/committee-bg.webp");
 
 export default function CommitteAgenda() {
   return (

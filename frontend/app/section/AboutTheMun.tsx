@@ -7,7 +7,7 @@ function AboutTheMun() {
     <div
       className="justify-center items-center flex font-generalsans flex-col bg-no-repeat bg-cover bg-top bg-[#8CCAFF]"
       style={{
-        backgroundImage: `linear-gradient(to bottom, transparent calc(62.5vw - 96px), #8CCAFF 62.5vw), url(${withBasePath("/images/about.svg")})`,
+        backgroundImage: `linear-gradient(to bottom, transparent calc(62.5vw - 96px), #8CCAFF 62.5vw), url(${withBasePath("/images/about.webp")})`,
       }}
     >
       <About2 />

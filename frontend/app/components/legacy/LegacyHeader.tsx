@@ -1,6 +1,6 @@
 import { withBasePath } from "@/app/utils/withBasePath";
 
-const BG_IMAGE = withBasePath("/legacy/bg.svg");
+const BG_IMAGE = withBasePath("/legacy/bg.webp");
 
 export default function LegacyHeader() {
   return (
