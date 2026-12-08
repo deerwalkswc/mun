@@ -7,8 +7,8 @@ const editions: EditionData[] = [
     description:
       "The beginning of a legacy built on diplomacy, debate, and student leadership.",
     date: "Aug 2024",
-    committees: "4 Councils",
-    delegates: "120 Reps",
+    committees: "5 Councils",
+    delegates: "100 Reps",
     period: "2023–2024",
     glimpsesCaption: "The Genesis Summit",
     leaders: [
@@ -50,7 +50,7 @@ const editions: EditionData[] = [
     description:
       "A growing vision, strengthened by collaboration and a rising community of delegates.",
     date: "May 2025",
-    committees: "5 Councils",
+    committees: "4 Councils",
     delegates: "130 Reps",
     period: "2024–2025",
     glimpsesCaption: "Regional Expansion",
@@ -93,7 +93,7 @@ const editions: EditionData[] = [
     description:
       "A landmark edition that welcomed 150+ participants and expanded the scope of debate, diplomacy, and collaboration.",
     date: "Jan 2026",
-    committees: "6 Councils",
+    committees: "8 Councils",
     delegates: "150 Reps",
     period: "2025–2026",
     glimpsesCaption: "Flagship Apex Edition",
@@ -139,6 +139,7 @@ export default function EditionSection() {
         {editions.map((edition, index) => (
           <EditionCard
             key={edition.title}
+            Legacy
             edition={edition}
             editionNumber={index + 1}
           />
