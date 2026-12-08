@@ -48,7 +48,7 @@ function Navbar() {
                 <div className="flex items-center gap-3 md:gap-12">
                     <nav className="text-[14px] md:text-[18px] text-white font-bold gap-12 w-max hidden md:flex">
                         <Link href="/">Home</Link>
-                        {/* <Link href="/legacy">Legacy</Link> */}
+                        <Link href="/legacy">Legacy</Link>
                         <Link href="/organizers">Organizers</Link>
                     </nav>
 
