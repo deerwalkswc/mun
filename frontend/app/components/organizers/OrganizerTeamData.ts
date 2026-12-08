@@ -97,7 +97,8 @@ const departmentLeads = [
     id: "bistrit-pandey-photography",
     name: "Bistrit Pandey",
     role: "Head of Photography",
-    portrait: "https://enkoki.github.io/static_images/mun27/Bistrit_Pandey.webp",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Bistrit_Pandey.webp",
   },
   {
     id: "vizar-panta-outreach",
@@ -165,7 +166,8 @@ const organizersTeam = [
   {
     id: "badal-mudiyari",
     name: "Badal Mudiyari",
-    portrait: "https://enkoki.github.io/static_images/mun27/Badal_mudiyari.webp",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Badal_mudiyari.webp",
   },
   {
     id: "bikrant-bohora",
@@ -204,7 +206,8 @@ const organizersTeam = [
   {
     id: "medha-shrestha",
     name: "Medha Shrestha",
-    portrait: "https://enkoki.github.io/static_images/mun27/Medha_Shrestha.webp",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Medha_Shrestha.webp",
   },
   {
     id: "nirupan-bhandari",
@@ -249,7 +252,8 @@ const organizersTeam = [
   {
     id: "salin-shrestha",
     name: "Salin Shrestha",
-    portrait: "https://enkoki.github.io/static_images/mun27/Salin_Shrestha.webp",
+    portrait:
+      "https://enkoki.github.io/static_images/mun27/Salin_Shrestha.webp",
   },
   {
     id: "sandesh-bista",

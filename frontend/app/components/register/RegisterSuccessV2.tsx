@@ -8,7 +8,11 @@ export default function RegisterSuccessV2() {
         className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
         aria-hidden="true"
       >
-        <MUNLogo width={520} height={470} className="h-[18rem] w-auto sm:h-[22rem] md:h-[26rem]" />
+        <MUNLogo
+          width={520}
+          height={470}
+          className="h-[18rem] w-auto sm:h-[22rem] md:h-[26rem]"
+        />
       </div>
 
       <div className="relative z-[1] flex flex-col items-center text-center">
