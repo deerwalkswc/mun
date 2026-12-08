@@ -13,7 +13,7 @@ function HeroPage() {
       className="w-full max-md:h-[calc(100vh-10vh)] min-h-[45rem] h-screen max-md:mt-[40px]
     justify-center items-center flex font-generalsans flex-col gap-4
     bg-no-repeat bg-cover bg-center"
-      style={{ backgroundImage: `url(${withBasePath("/images/hero.svg")})` }}
+      style={{ backgroundImage: `url(${withBasePath("/images/hero.webp")})` }}
     >
       <Diplomat />
       <HeadersTitle />

@@ -1,9 +1,9 @@
 import type { StaticImageData } from "next/image";
-import unscLogo from "../../assets/icons/unsc.svg";
-import unhrcLogo from "../../assets/icons/unhrc.svg";
-import unicefLogo from "../../assets/icons/unicef.svg";
-import unwomenLogo from "../../assets/icons/unwomen.svg";
-import ipcLogo from "../../assets/icons/ipc.svg";
+import unscLogo from "../../assets/icons/unsc.webp";
+import unhrcLogo from "../../assets/icons/unhrc.webp";
+import unicefLogo from "../../assets/icons/unicef.webp";
+import unwomenLogo from "../../assets/icons/unwomen.webp";
+import ipcLogo from "../../assets/icons/ipc.webp";
 
 export type Committee = {
   id: string;

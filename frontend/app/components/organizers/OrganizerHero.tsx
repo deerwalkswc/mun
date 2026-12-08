@@ -38,7 +38,7 @@ export default function OrganizerHero() {
           max-[64rem]:w-auto
           max-[64rem]:translate-x-0
         "
-        src={withBasePath("/organizers/hero-background.svg")}
+        src={withBasePath("/organizers/hero-background.webp")}
         alt=""
         aria-hidden="true"
       />
