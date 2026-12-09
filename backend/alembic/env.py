@@ -4,6 +4,7 @@ from alembic import context
 from sqlalchemy import create_engine, pool
 
 from app.core.database import Base, database_url
+from app.modules.admin import models as _admin_models  # noqa: F401
 from app.modules.committees import models as _committee_models  # noqa: F401
 from app.modules.registrations import models as _registration_models  # noqa: F401
 
