@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.email import send_mail
 from app.core.turnstile import TurnstileError, verify_turnstile
+from app.modules.admin.models import MailKind, RegistrationMail
 from app.modules.registrations.models import DelegateDetail, Registration
 from app.modules.registrations.schemas import (
     DelegateDetailsModelResponse,
@@ -88,7 +89,17 @@ def register(req: PostRegistrationRequest, db: Db):
             ) from exc
         raise
     try:
-        send_mail(to=registration_response.email, name=registration_response.name)
+        message_id = send_mail(
+            to=registration_response.email, name=registration_response.name
+        )
+        db.add(
+            RegistrationMail(
+                registration_id=registration_response.id,
+                message_id=message_id,
+                kind=MailKind.REGISTRATION,
+            )
+        )
+        db.commit()
     except (smtplib.SMTPException, OSError):
         logger.exception(
             f"Failed to send registration mail for email: {registration_response.email}"
