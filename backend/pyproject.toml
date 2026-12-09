@@ -5,9 +5,11 @@ requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.1",
     "fastapi[standard]>=0.165.0",
+    "google-auth>=2.40.0",
     "httpx>=0.28.1",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
+    "pyjwt>=2.10.0",
     "slowapi>=0.1.10",
     "sqlalchemy>=2.1.9",
 ]

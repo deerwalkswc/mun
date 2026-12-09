@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     app_name: str = "DWIT MUN Backend"
     app_env: str
     frontend_url: str
+    admin_frontend_url: str
 
     postgres_user: str
     postgres_password: str
@@ -23,6 +24,11 @@ class Settings(BaseSettings):
     payment_qr_second_path: str
 
     turnstile_secret_key: str
+
+    google_client_id: str
+    jwt_secret: str
+    jwt_algorithm: str = "HS256"
+    jwt_expire_days: int = 30
 
     model_config = SettingsConfigDict(
         env_file=".env",
