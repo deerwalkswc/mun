@@ -96,3 +96,73 @@ def list_delegates(
     rows = db.scalars(stmt).unique().all()
     data = [DelegateOut.model_validate(row) for row in rows]
     return DelegateListResponse(data=data, count=len(data))
+
+
+def set_paid_status(
+    db: Session,
+    registration_id: UUID,
+    has_paid: bool,
+) -> TogglePaidResponse:
+    with db.begin():
+        registration = db.scalar(
+            select(Registration)
+            .where(Registration.id == registration_id)
+            .options(selectinload(Registration.details))
+        )
+        if registration is None or registration.details is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Delegate not found",
+            )
+
+        was_paid = registration.details.has_paid
+        registration.details.has_paid = has_paid
+
+    mail_sent = False
+    if has_paid and not was_paid:
+        with db.begin():
+            registration = db.scalar(
+                select(Registration).where(Registration.id == registration_id)
+            )
+            if registration is not None:
+                mail_sent = _send_payment_confirmation(db, registration)
+
+    return TogglePaidResponse(
+        id=registration_id,
+        has_paid=has_paid,
+        mail_sent=mail_sent,
+    )
+
+
+def _send_payment_confirmation(db: Session, registration: Registration) -> bool:
+    original = db.scalar(
+        select(RegistrationMail)
+        .where(
+            RegistrationMail.registration_id == registration.id,
+            RegistrationMail.kind == MailKind.REGISTRATION,
+        )
+        .order_by(RegistrationMail.created_at.asc())
+    )
+    in_reply_to = original.message_id if original else None
+
+    try:
+        message_id = send_payment_confirmation_mail(
+            to=registration.email,
+            name=registration.name,
+            in_reply_to=in_reply_to,
+        )
+    except (smtplib.SMTPException, OSError):
+        logger.exception(
+            "Failed to send payment confirmation for email: %s",
+            registration.email,
+        )
+        return False
+
+    db.add(
+        RegistrationMail(
+            registration_id=registration.id,
+            message_id=message_id,
+            kind=MailKind.PAYMENT_CONFIRMATION,
+        )
+    )
+    return True

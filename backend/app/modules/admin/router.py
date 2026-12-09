@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -11,6 +11,8 @@ from app.modules.admin.schema import (
     DelegateListResponse,
     GoogleLoginRequest,
     LoginResponse,
+    TogglePaidRequest,
+    TogglePaidResponse,
 )
 import app.modules.admin.services as services
 from app.modules.admin.token import get_current_admin
@@ -50,3 +52,17 @@ def list_delegates(
         created_from=created_from,
         created_to=created_to,
     )
+
+
+@router.patch(
+    "/delegates/{registration_id}/paid",
+    response_model=TogglePaidResponse,
+    status_code=status.HTTP_200_OK,
+)
+def toggle_paid(
+    registration_id: UUID,
+    req: TogglePaidRequest,
+    db: Db,
+    _admin: CurrentAdmin,
+) -> TogglePaidResponse:
+    return services.set_paid_status(db, registration_id, req.has_paid)
