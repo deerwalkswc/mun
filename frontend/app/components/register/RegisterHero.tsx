@@ -1,5 +1,5 @@
 import Image from "next/image";
-import heroBg from "@/app/assets/images/bg.png";
+import heroBg from "@/app/assets/images/bg.webp";
 
 export default function RegisterHero() {
   return (
