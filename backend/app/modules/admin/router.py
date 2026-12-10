@@ -40,6 +40,8 @@ def list_delegates(
     grade_level: str | None = Query(default=None),
     created_from: datetime | None = Query(default=None),
     created_to: datetime | None = Query(default=None),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
 ) -> DelegateListResponse:
     return services.list_delegates(
         db,
@@ -51,6 +53,8 @@ def list_delegates(
         grade_level=grade_level,
         created_from=created_from,
         created_to=created_to,
+        limit=limit,
+        offset=offset,
     )
 
 

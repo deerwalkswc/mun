@@ -100,7 +100,7 @@ def register(req: PostRegistrationRequest, db: Db):
             )
         )
         db.commit()
-    except (smtplib.SMTPException, OSError):
+    except smtplib.SMTPException, OSError:
         logger.exception(
             f"Failed to send registration mail for email: {registration_response.email}"
         )

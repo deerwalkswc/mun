@@ -30,7 +30,7 @@ def seed_admins() -> None:
         while True:
             try:
                 raw = input("Admin email: ")
-            except (EOFError, KeyboardInterrupt):
+            except EOFError, KeyboardInterrupt:
                 print()
                 break
 
