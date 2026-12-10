@@ -4,7 +4,7 @@ from datetime import datetime
 from uuid import UUID
 
 from fastapi import HTTPException, status
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.email import send_payment_confirmation_mail
@@ -48,21 +48,14 @@ def list_delegates(
     grade_level: str | None = None,
     created_from: datetime | None = None,
     created_to: datetime | None = None,
+    limit: int = 50,
+    offset: int = 0,
 ) -> DelegateListResponse:
-    stmt = (
-        select(Registration)
-        .join(Registration.details)
-        .options(selectinload(Registration.details))
-        .order_by(Registration.created_at.desc())
-    )
-
     filters = []
     if has_paid is not None:
         filters.append(DelegateDetail.has_paid.is_(has_paid))
     if dietary_requirements is not None:
-        filters.append(
-            DelegateDetail.dietary_requirements == dietary_requirements
-        )
+        filters.append(DelegateDetail.dietary_requirements == dietary_requirements)
     if committee_id is not None:
         filters.append(
             or_(
@@ -90,12 +83,34 @@ def list_delegates(
     if created_to is not None:
         filters.append(Registration.created_at <= created_to)
 
-    if filters:
-        stmt = stmt.where(and_(*filters))
+    where_clause = and_(*filters) if filters else None
+
+    count_stmt = (
+        select(func.count()).select_from(Registration).join(Registration.details)
+    )
+    if where_clause is not None:
+        count_stmt = count_stmt.where(where_clause)
+    count = db.scalar(count_stmt) or 0
+
+    stmt = (
+        select(Registration)
+        .join(Registration.details)
+        .options(selectinload(Registration.details))
+        .order_by(Registration.created_at.desc())
+        .offset(offset)
+        .limit(limit)
+    )
+    if where_clause is not None:
+        stmt = stmt.where(where_clause)
 
     rows = db.scalars(stmt).unique().all()
     data = [DelegateOut.model_validate(row) for row in rows]
-    return DelegateListResponse(data=data, count=len(data))
+    return DelegateListResponse(
+        data=data,
+        count=count,
+        limit=limit,
+        offset=offset,
+    )
 
 
 def set_paid_status(
@@ -151,7 +166,7 @@ def _send_payment_confirmation(db: Session, registration: Registration) -> bool:
             name=registration.name,
             in_reply_to=in_reply_to,
         )
-    except (smtplib.SMTPException, OSError):
+    except smtplib.SMTPException, OSError:
         logger.exception(
             "Failed to send payment confirmation for email: %s",
             registration.email,

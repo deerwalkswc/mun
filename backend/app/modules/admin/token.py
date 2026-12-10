@@ -47,9 +47,7 @@ def decode_access_token(token: str) -> dict[str, Any]:
 
 def get_current_admin(
     db: Annotated[Session, Depends(get_db)],
-    credentials: Annotated[
-        HTTPAuthorizationCredentials | None, Depends(bearer_scheme)
-    ],
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
 ) -> Admin:
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise HTTPException(
