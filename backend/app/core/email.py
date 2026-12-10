@@ -57,9 +57,7 @@ def send_payment_confirmation_mail(
 
     message.set_content(_payment_plain_body(name))
     logo_cid = make_msgid()
-    message.add_alternative(
-        _payment_html_body(name, logo_cid[1:-1]), subtype="html"
-    )
+    message.add_alternative(_payment_html_body(name, logo_cid[1:-1]), subtype="html")
     html_part = message.get_payload(1)
     if not isinstance(html_part, EmailMessage):
         raise TypeError("HTML part was not created")

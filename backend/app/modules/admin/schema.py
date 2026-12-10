@@ -57,6 +57,8 @@ class DelegateOut(BaseModel):
 class DelegateListResponse(BaseModel):
     data: list[DelegateOut]
     count: int
+    limit: int
+    offset: int
 
 
 class TogglePaidRequest(BaseModel):

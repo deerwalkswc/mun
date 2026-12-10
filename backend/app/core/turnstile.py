@@ -8,13 +8,16 @@ from app.core.config import get_settings
 
 settings = get_settings()
 
+
 class TurnstileResponse(BaseModel):
     model_config = ConfigDict(extra="ignore")
     success: bool
     hostname: str | None
 
+
 class TurnstileError(Exception):
     pass
+
 
 timeout = httpx.Timeout(
     connect=2.0,
@@ -22,6 +25,7 @@ timeout = httpx.Timeout(
     write=5.0,
     pool=2.0,
 )
+
 
 def verify_turnstile(token: str):
     payload = {
