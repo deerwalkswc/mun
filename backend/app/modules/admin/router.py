@@ -7,11 +7,14 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.modules.admin.models import Admin
+from app.modules.admin.presence import presence_store
 from app.modules.admin.schema import (
     DelegateListResponse,
     DelegateOut,
     GoogleLoginRequest,
     LoginResponse,
+    OnlineAdminOut,
+    OnlinePresenceResponse,
     TogglePaidRequest,
     TogglePaidResponse,
 )
@@ -27,6 +30,26 @@ CurrentAdmin = Annotated[Admin, Depends(get_current_admin)]
 @router.post("/auth/login", response_model=LoginResponse)
 def login(req: GoogleLoginRequest, db: Db) -> LoginResponse:
     return services.login(db, req.id_token)
+
+
+@router.post("/presence/heartbeat", response_model=OnlinePresenceResponse)
+def presence_heartbeat(admin: CurrentAdmin) -> OnlinePresenceResponse:
+    online = presence_store.heartbeat(
+        admin_id=admin.id,
+        email=admin.email,
+        name=admin.name,
+    )
+    return OnlinePresenceResponse(
+        online=[
+            OnlineAdminOut(id=entry.id, email=entry.email, name=entry.name)
+            for entry in online
+        ],
+    )
+
+
+@router.post("/presence/leave", status_code=status.HTTP_204_NO_CONTENT)
+def presence_leave(admin: CurrentAdmin) -> None:
+    presence_store.leave(admin.id)
 
 
 @router.get("/delegates", response_model=DelegateListResponse)

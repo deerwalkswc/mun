@@ -70,3 +70,13 @@ class TogglePaidResponse(BaseModel):
     id: UUID
     has_paid: bool
     mail_sent: bool
+
+
+class OnlineAdminOut(BaseModel):
+    id: UUID
+    email: EmailStr
+    name: str | None = None
+
+
+class OnlinePresenceResponse(BaseModel):
+    online: list[OnlineAdminOut]
