@@ -1,5 +1,4 @@
 import logging
-import smtplib
 from datetime import datetime
 from uuid import UUID
 
@@ -43,6 +42,7 @@ def list_delegates(
     has_paid: bool | None = None,
     dietary_requirements: str | None = None,
     committee_id: UUID | None = None,
+    committee_preference: int | None = None,
     q: str | None = None,
     institution_name: str | None = None,
     grade_level: str | None = None,
@@ -57,13 +57,21 @@ def list_delegates(
     if dietary_requirements is not None:
         filters.append(DelegateDetail.dietary_requirements == dietary_requirements)
     if committee_id is not None:
-        filters.append(
-            or_(
-                DelegateDetail.first_committee_id == committee_id,
-                DelegateDetail.second_committee_id == committee_id,
-                DelegateDetail.third_committee_id == committee_id,
+        preference_columns = {
+            1: DelegateDetail.first_committee_id,
+            2: DelegateDetail.second_committee_id,
+            3: DelegateDetail.third_committee_id,
+        }
+        if committee_preference in preference_columns:
+            filters.append(preference_columns[committee_preference] == committee_id)
+        else:
+            filters.append(
+                or_(
+                    DelegateDetail.first_committee_id == committee_id,
+                    DelegateDetail.second_committee_id == committee_id,
+                    DelegateDetail.third_committee_id == committee_id,
+                )
             )
-        )
     if q:
         pattern = f"%{q.strip()}%"
         filters.append(
@@ -146,15 +154,25 @@ def set_paid_status(
 
         was_paid = registration.details.has_paid
         registration.details.has_paid = has_paid
+        recipient_email = registration.email
+        recipient_name = registration.name
 
     mail_sent = False
     if has_paid and not was_paid:
-        with db.begin():
-            registration = db.scalar(
-                select(Registration).where(Registration.id == registration_id)
+        # Never let confirmation-mail failures fail the paid toggle.
+        # SMTP also must not run inside an open DB transaction.
+        try:
+            mail_sent = _send_payment_confirmation(
+                db,
+                registration_id=registration_id,
+                email=recipient_email,
+                name=recipient_name,
             )
-            if registration is not None:
-                mail_sent = _send_payment_confirmation(db, registration)
+        except Exception:
+            logger.exception(
+                "Failed to send payment confirmation for email: %s",
+                recipient_email,
+            )
 
     return TogglePaidResponse(
         id=registration_id,
@@ -163,11 +181,17 @@ def set_paid_status(
     )
 
 
-def _send_payment_confirmation(db: Session, registration: Registration) -> bool:
+def _send_payment_confirmation(
+    db: Session,
+    *,
+    registration_id: UUID,
+    email: str,
+    name: str,
+) -> bool:
     original = db.scalar(
         select(RegistrationMail)
         .where(
-            RegistrationMail.registration_id == registration.id,
+            RegistrationMail.registration_id == registration_id,
             RegistrationMail.kind == MailKind.REGISTRATION,
         )
         .order_by(RegistrationMail.created_at.asc())
@@ -176,22 +200,23 @@ def _send_payment_confirmation(db: Session, registration: Registration) -> bool:
 
     try:
         message_id = send_payment_confirmation_mail(
-            to=registration.email,
-            name=registration.name,
+            to=email,
+            name=name,
             in_reply_to=in_reply_to,
         )
-    except smtplib.SMTPException, OSError:
+    except Exception:
         logger.exception(
             "Failed to send payment confirmation for email: %s",
-            registration.email,
+            email,
         )
         return False
 
-    db.add(
-        RegistrationMail(
-            registration_id=registration.id,
-            message_id=message_id,
-            kind=MailKind.PAYMENT_CONFIRMATION,
+    with db.begin():
+        db.add(
+            RegistrationMail(
+                registration_id=registration_id,
+                message_id=message_id,
+                kind=MailKind.PAYMENT_CONFIRMATION,
+            )
         )
-    )
     return True
