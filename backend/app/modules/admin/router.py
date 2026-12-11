@@ -9,6 +9,7 @@ from app.core.database import get_db
 from app.modules.admin.models import Admin
 from app.modules.admin.schema import (
     DelegateListResponse,
+    DelegateOut,
     GoogleLoginRequest,
     LoginResponse,
     TogglePaidRequest,
@@ -56,6 +57,15 @@ def list_delegates(
         limit=limit,
         offset=offset,
     )
+
+
+@router.get("/delegates/{registration_id}", response_model=DelegateOut)
+def get_delegate(
+    registration_id: UUID,
+    db: Db,
+    _admin: CurrentAdmin,
+) -> DelegateOut:
+    return services.get_delegate(db, registration_id)
 
 
 @router.patch(

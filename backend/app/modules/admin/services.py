@@ -113,6 +113,20 @@ def list_delegates(
     )
 
 
+def get_delegate(db: Session, registration_id: UUID) -> DelegateOut:
+    registration = db.scalar(
+        select(Registration)
+        .where(Registration.id == registration_id)
+        .options(selectinload(Registration.details))
+    )
+    if registration is None or registration.details is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Delegate not found",
+        )
+    return DelegateOut.model_validate(registration)
+
+
 def set_paid_status(
     db: Session,
     registration_id: UUID,
