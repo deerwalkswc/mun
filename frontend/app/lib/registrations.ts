@@ -28,10 +28,6 @@ export function buildRegistrationPayload(
     throw new ApiError(422, "You must agree to the Terms & Conditions");
   }
 
-  if (!values.turnstileToken.trim()) {
-    throw new ApiError(400, "Please complete the verification challenge");
-  }
-
   const emergencyContact = values.emergencyContact.replace(/\D/g, "");
   if (emergencyContact.length !== 10) {
     throw new ApiError(
@@ -40,12 +36,14 @@ export function buildRegistrationPayload(
     );
   }
 
+  const turnstileToken = values.turnstileToken?.trim();
+
   return {
     name: values.fullName.trim(),
     email: values.email.trim(),
     contact: values.contact.trim(),
     type: "DELEGATE",
-    turnstile_token: values.turnstileToken.trim(),
+    ...(turnstileToken ? { turnstile_token: turnstileToken } : {}),
     details: {
       emergency_contact: emergencyContact,
       grade_level: values.gradeLevel.trim(),

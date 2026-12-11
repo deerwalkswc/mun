@@ -39,7 +39,7 @@ class PostRegistrationRequest(BaseModel):
     email: EmailStr = Field(max_length=100)
     contact: str = Field(max_length=100)
     type: RegistrationType
-    turnstile_token: str
+    turnstile_token: str | None = None
     details: DelegateDetailsModel
 
 

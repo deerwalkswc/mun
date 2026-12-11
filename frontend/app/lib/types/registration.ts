@@ -17,7 +17,8 @@ export type CreateRegistrationPayload = {
   email: string;
   contact: string;
   type: RegistrationType;
-  turnstile_token: string;
+  /** Optional; omitted while the Turnstile widget is disabled. */
+  turnstile_token?: string;
   details: DelegateDetailsPayload;
 };
 
@@ -56,5 +57,6 @@ export type RegistrationFormValues = {
   dietaryRequirements: string;
   emergencyContact: string;
   termsAccepted: boolean;
-  turnstileToken: string;
+  /** Optional; not required to submit. */
+  turnstileToken?: string;
 };

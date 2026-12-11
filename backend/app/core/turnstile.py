@@ -34,12 +34,10 @@ def verify_turnstile(token: str):
     }
     with httpx.Client(timeout=timeout) as client:
         try:
+            # Cloudflare Siteverify expects form-encoded fields.
             response = client.post(
                 "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-                headers={
-                    "Content-Type": "application/json",
-                },
-                json=payload,
+                data=payload,
             )
         except httpx.HTTPError as err:
             logging.error(err)

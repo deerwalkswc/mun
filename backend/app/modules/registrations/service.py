@@ -27,7 +27,8 @@ logger = logging.getLogger(__name__)
 
 def register(req: PostRegistrationRequest, db: Db):
     try:
-        verify_turnstile(req.turnstile_token)
+        if req.turnstile_token:
+            verify_turnstile(req.turnstile_token)
         with db.begin():
             registration = Registration(
                 name=req.name,
