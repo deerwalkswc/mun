@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import MUNLogo from "@/app/assets/icons/MUNLogo";
 import UserPlus from "@/app/assets/icons/UserPlus";
-import { createRegistration, getCommittees, type Committee } from "@/app/lib";
+import {
+  TURNSTILE_SITE_KEY,
+  createRegistration,
+  getCommittees,
+  type Committee,
+} from "@/app/lib";
 import { withBasePath } from "@/app/utils/withBasePath";
 import {
   FieldError,
@@ -15,6 +20,7 @@ import {
 } from "./FormField";
 import PaymentDetails from "./PaymentDetails";
 import TermsAgree from "./TermsAgree";
+import TurnstileWidget, { resetTurnstile } from "./TurnstileWidget";
 import {
   dietaryOptions,
   experienceOptions,
@@ -43,7 +49,7 @@ type FieldName =
   | "emergencyContact"
   | "terms";
 
-type FieldErrors = Partial<Record<FieldName, string>>;
+type FieldErrors = Partial<Record<FieldName | "turnstile", string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -96,6 +102,7 @@ export default function RegisterForm() {
   const [committeesError, setCommitteesError] = useState<string | null>(null);
   const [committeesLoading, setCommitteesLoading] = useState(true);
   const [choices, setChoices] = useState<CommitteeChoices>(emptyChoices);
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [submitMessage, setSubmitMessage] = useState<string | null>(null);
@@ -145,6 +152,10 @@ export default function RegisterForm() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  const handleTokenChange = useCallback((token: string) => {
+    setTurnstileToken(token);
   }, []);
 
   function invalidProps(name: FieldName) {
@@ -213,15 +224,23 @@ export default function RegisterForm() {
       errors.thirdChoice = "Committee preferences must be different.";
     }
 
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      errors.turnstile = "Please complete the verification.";
+    }
+
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setSubmitState("idle");
       setSubmitMessage(null);
 
       requestAnimationFrame(() => {
-        form
-          .querySelector<HTMLElement>('[aria-invalid="true"]')
-          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+        const first = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+        const target =
+          first ??
+          (errors.turnstile
+            ? document.getElementById("turnstile-field")
+            : null);
+        target?.scrollIntoView({ behavior: "smooth", block: "center" });
       });
       return;
     }
@@ -234,15 +253,20 @@ export default function RegisterForm() {
       await createRegistration({
         ...values,
         termsAccepted,
+        turnstileToken,
       });
 
       form.reset();
       setChoices(emptyChoices);
+      setTurnstileToken("");
+      resetTurnstile();
       setSubmitState("idle");
       setSubmitMessage(null);
       // Same-tab redirect: browsers block window.open() after async fetch.
       window.location.assign(withBasePath("/register/success"));
     } catch {
+      resetTurnstile();
+      setTurnstileToken("");
       setSubmitState("error");
       setSubmitMessage("Couldn't send. Please try again.");
     }
@@ -516,6 +540,17 @@ export default function RegisterForm() {
         <div className="mt-8 space-y-5">
           <PaymentDetails />
           <TermsAgree error={fieldErrors.terms} />
+          <div
+            id="turnstile-field"
+            className={`rounded-xl transition ${
+              fieldErrors.turnstile
+                ? "border border-red-500 bg-red-50 p-3 shadow-[0_0_0_3px_rgba(239,68,68,0.15)]"
+                : ""
+            }`}
+          >
+            <TurnstileWidget onTokenChange={handleTokenChange} />
+            <FieldError id="turnstile-error" message={fieldErrors.turnstile} />
+          </div>
         </div>
 
         {submitMessage ? (
