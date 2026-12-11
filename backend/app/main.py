@@ -22,9 +22,24 @@ app = FastAPI(
 app.state.limiter = limiter
 
 app.add_middleware(SlowAPIASGIMiddleware)
+cors_origins = {
+    settings.frontend_url.rstrip("/"),
+    settings.admin_frontend_url.rstrip("/"),
+}
+if settings.app_env != "PRODUCTION":
+    # Local admin is often opened as either localhost or 127.0.0.1.
+    cors_origins.update(
+        {
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:3001",
+            "http://127.0.0.1:3001",
+        }
+    )
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url, settings.admin_frontend_url],
+    allow_origins=sorted(cors_origins),
     allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["Content-Type", "Authorization"],
 )
