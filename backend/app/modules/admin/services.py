@@ -140,22 +140,24 @@ def set_paid_status(
     registration_id: UUID,
     has_paid: bool,
 ) -> TogglePaidResponse:
-    with db.begin():
-        registration = db.scalar(
-            select(Registration)
-            .where(Registration.id == registration_id)
-            .options(selectinload(Registration.details))
+    # Auth already opens a transaction on the shared session, so commit
+    # explicitly instead of calling db.begin() again.
+    registration = db.scalar(
+        select(Registration)
+        .where(Registration.id == registration_id)
+        .options(selectinload(Registration.details))
+    )
+    if registration is None or registration.details is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Delegate not found",
         )
-        if registration is None or registration.details is None:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Delegate not found",
-            )
 
-        was_paid = registration.details.has_paid
-        registration.details.has_paid = has_paid
-        recipient_email = registration.email
-        recipient_name = registration.name
+    was_paid = registration.details.has_paid
+    registration.details.has_paid = has_paid
+    recipient_email = registration.email
+    recipient_name = registration.name
+    db.commit()
 
     mail_sent = False
     if has_paid and not was_paid:
@@ -211,12 +213,12 @@ def _send_payment_confirmation(
         )
         return False
 
-    with db.begin():
-        db.add(
-            RegistrationMail(
-                registration_id=registration_id,
-                message_id=message_id,
-                kind=MailKind.PAYMENT_CONFIRMATION,
-            )
+    db.add(
+        RegistrationMail(
+            registration_id=registration_id,
+            message_id=message_id,
+            kind=MailKind.PAYMENT_CONFIRMATION,
         )
+    )
+    db.commit()
     return True
