@@ -43,6 +43,7 @@ def list_delegates(
     has_paid: bool | None = None,
     dietary_requirements: str | None = None,
     committee_id: UUID | None = None,
+    committee_preference: int | None = None,
     q: str | None = None,
     institution_name: str | None = None,
     grade_level: str | None = None,
@@ -57,13 +58,21 @@ def list_delegates(
     if dietary_requirements is not None:
         filters.append(DelegateDetail.dietary_requirements == dietary_requirements)
     if committee_id is not None:
-        filters.append(
-            or_(
-                DelegateDetail.first_committee_id == committee_id,
-                DelegateDetail.second_committee_id == committee_id,
-                DelegateDetail.third_committee_id == committee_id,
+        preference_columns = {
+            1: DelegateDetail.first_committee_id,
+            2: DelegateDetail.second_committee_id,
+            3: DelegateDetail.third_committee_id,
+        }
+        if committee_preference in preference_columns:
+            filters.append(preference_columns[committee_preference] == committee_id)
+        else:
+            filters.append(
+                or_(
+                    DelegateDetail.first_committee_id == committee_id,
+                    DelegateDetail.second_committee_id == committee_id,
+                    DelegateDetail.third_committee_id == committee_id,
+                )
             )
-        )
     if q:
         pattern = f"%{q.strip()}%"
         filters.append(
