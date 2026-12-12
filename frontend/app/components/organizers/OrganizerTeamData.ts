@@ -47,7 +47,7 @@ const secretariatMembers = [
     name: "Abiral Shrestha",
     role: "Executive General",
     portrait:
-      "https://enkoki.github.io/static_images/deerhack26/volunteers/Abiral%20Shrestha.webp",
+      "https://enkoki.github.io/static_images/mun27/Abiral.webp",
     description:
       "Leading PR and marketing initiatives while coordinating with the IT and Creative teams to support conference-wide communications.",
   },
