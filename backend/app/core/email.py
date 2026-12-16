@@ -118,8 +118,7 @@ def _html_body(name: str, logo_cid: str) -> str:
   <body style="font-family: Arial, sans-serif; font-size: 15px; color: #222222; line-height: 1.45;">
     <p>Dear {safe_name},</p>
     <p>Thank you for registering for DWIT MUN. We have received your form. Your place is not confirmed until the registration fee has been paid and we have matched your payment to this email.</p>
-    <p>The early-bird fee is 3000 for payments made from December 6 through December 15. After December 15, the fee is 3500.<br>
-    Two payment QR codes are attached to this email: (Please prefer the Prime Bank QR when possible)</p>
+    <p>The fee is 3500 and, two payment QR codes are attached to this email: (Please prefer the Prime Bank QR when possible)</p>
     <p>After you pay, reply to this email and attach a screenshot or receipt of the transfer. Include your full name and the email address you registered with. We will confirm your place once the payment is matched.</p>
     <p>If you have any questions, reply to this email.</p>
     <p>We look forward to seeing you at the conference.</p>
