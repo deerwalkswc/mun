@@ -96,8 +96,7 @@ def _plain_body(name: str) -> str:
 
 Thank you for registering for DWIT MUN. We have received your form. Your place is not confirmed until the registration fee has been paid and we have matched your payment to this email.
 
-The early-bird fee is 3000 for payments made from December 6 through December 15. After December 15, the fee is 3500.
-Two payment QR codes are attached to this email: (Please prefer the Prime Bank QR when possible)
+The fee is 3500 and, two payment QR codes are attached to this email: (Please prefer the Prime Bank QR when possible)
 
 After you pay, reply to this email and attach a screenshot or receipt of the transfer. Include your full name and the email address you registered with. We will confirm your place once the payment is matched.
 
