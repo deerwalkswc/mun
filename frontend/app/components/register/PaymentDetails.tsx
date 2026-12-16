@@ -6,10 +6,9 @@ export default function PaymentDetails() {
         <span className="ml-0.5 text-[#1896FC]">*</span>
       </p>
 
-      <ul className="mt-3 space-y-1.5 text-[0.875rem] font-medium text-[#0B2E6B]">
-        <li>Early Bird Registration: NPR 3,000</li>
-        <li>Regular Registration: NPR 3,500</li>
-      </ul>
+      <p className="mt-3 text-[0.875rem] font-medium text-[#0B2E6B]">
+        NPR 3,500
+      </p>
 
       <p className="mt-3 text-[0.75rem] leading-relaxed text-[#5B7394]">
         Further details regarding payment, including the payment procedure and
