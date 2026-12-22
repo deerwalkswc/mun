@@ -244,12 +244,6 @@ const organizersTeam = [
     portrait: "https://enkoki.github.io/static_images/mun27/pratap_tamang.webp",
   },
   {
-    id: "preshna-gautam",
-    name: "Preshna Gautam",
-    portrait:
-      "https://enkoki.github.io/static_images/mun27/Preshna_Gautam.webp",
-  },
-  {
     id: "salin-shrestha",
     name: "Salin Shrestha",
     portrait:
