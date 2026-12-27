@@ -4,6 +4,7 @@ export const gradeOptions = [
   "Grade 10",
   "Grade 11",
   "Grade 12",
+  "Gap Year",
 ] as const;
 
 export const experienceOptions = [
