@@ -2,7 +2,7 @@ import EditionCard, { type EditionData } from "./EditionCard";
 
 const editions: EditionData[] = [
   {
-    title: "DeerMUN 1.0",
+    title: "Deerwalk MUN 1.0",
     editionLabel: "INAUGURAL SUMMIT",
     description:
       "The beginning of a legacy built on diplomacy, debate, and student leadership.",
@@ -28,24 +28,24 @@ const editions: EditionData[] = [
     gallery: [
       {
         src: "https://enkoki.github.io/static_images/mun27/mun1-01.webp",
-        alt: "Chamber debate at DeerMUN 1.0",
+        alt: "Chamber debate at Deerwalk MUN 1.0",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun1-02.webp",
-        alt: "Inaugural opening ceremony at DeerMUN 1.0",
+        alt: "Inaugural opening ceremony at Deerwalk MUN 1.0",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun1-03.webp",
-        alt: "Delegates in an unmoderated bloc caucus at DeerMUN 1.0",
+        alt: "Delegates in an unmoderated bloc caucus at Deerwalk MUN 1.0",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun1-04.webp",
-        alt: "Valedictory and awards at DeerMUN 1.0",
+        alt: "Valedictory and awards at Deerwalk MUN 1.0",
       },
     ],
   },
   {
-    title: "DeerMUN 2.0",
+    title: "Deerwalk MUN 2.0",
     editionLabel: "SECOND EDITION",
     description:
       "A growing vision, strengthened by collaboration and a rising community of delegates.",
@@ -71,24 +71,24 @@ const editions: EditionData[] = [
     gallery: [
       {
         src: "https://enkoki.github.io/static_images/mun27/mun2-01.webp",
-        alt: "Midnight crisis directive at DeerMUN 2.0",
+        alt: "Midnight crisis directive at Deerwalk MUN 2.0",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun2-02.webp",
-        alt: "Press Corps interrogation at DeerMUN 2.0",
+        alt: "Press Corps interrogation at Deerwalk MUN 2.0",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun2-03.webp",
-        alt: "Treaty ratification at DeerMUN 2.0",
+        alt: "Treaty ratification at Deerwalk MUN 2.0",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun2-04.webp",
-        alt: "Delegates on the Deerwalk campus during DeerMUN 2.0",
+        alt: "Delegates on the Deerwalk campus during Deerwalk MUN 2.0",
       },
     ],
   },
   {
-    title: "DeerMUN 3.0",
+    title: "Deerwalk MUN 3.0",
     editionLabel: "A LANDMARK EDITION",
     description:
       "A landmark edition that welcomed 150+ participants and expanded the scope of debate, diplomacy, and collaboration.",
@@ -114,19 +114,19 @@ const editions: EditionData[] = [
     gallery: [
       {
         src: "https://enkoki.github.io/static_images/mun27/mun3-01.webp",
-        alt: "DeerMUN 3.0 secretariat at the closing ceremony",
+        alt: "Deerwalk MUN 3.0 secretariat at the closing ceremony",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun3-02.webp",
-        alt: "Musical night at DeerMUN 3.0",
+        alt: "Musical night at Deerwalk MUN 3.0",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun3-03.webp",
-        alt: "Delegates in a DeerMUN 3.0 committee session",
+        alt: "Delegates in a Deerwalk MUN 3.0 committee session",
       },
       {
         src: "https://enkoki.github.io/static_images/mun27/mun3-04.webp",
-        alt: "Speaker at the DeerMUN 3.0 podium",
+        alt: "Speaker at the Deerwalk MUN 3.0 podium",
       },
     ],
   },
