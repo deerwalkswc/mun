@@ -170,12 +170,6 @@ const organizersTeam = [
       "https://enkoki.github.io/static_images/mun27/Badal_mudiyari.webp",
   },
   {
-    id: "bikrant-bohora",
-    name: "Bikrant Bohora",
-    portrait:
-      "https://enkoki.github.io/static_images/mun27/Bikrant_Bohora.webp",
-  },
-  {
     id: "dinisha-kc",
     name: "Dinisha KC",
     portrait: "https://enkoki.github.io/static_images/mun27/Dinisha_KC.webp",
