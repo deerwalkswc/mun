@@ -36,25 +36,25 @@ export default function Gallery() {
         </h2>
 
         <p className="mb-10 max-w-2xl leading-7 text-slate-600">
-          A collection of moments, experiences, and memories from our DeerMUN
+          A collection of moments, experiences, and memories from our Deerwalk MUN
           journey.
         </p>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <GalleryItem
-            title="DeerMUN 1.0"
+            title="Deerwalk MUN 1.0"
             image="/legacy/images/edition-1.jpg"
             description="Highlights from our inaugural summit."
           />
 
           <GalleryItem
-            title="DeerMUN 2.0"
+            title="Deerwalk MUN 2.0"
             image="/legacy/images/edition-2.jpg"
             description="Memorable moments from our second edition."
           />
 
           <GalleryItem
-            title="DeerMUN 3.0"
+            title="Deerwalk MUN 3.0"
             image="/legacy/images/edition-3.jpg"
             description="Another chapter in our MUN journey."
           />
