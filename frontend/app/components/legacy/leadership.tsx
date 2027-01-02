@@ -45,7 +45,7 @@ export default function Leadership() {
 
         <p className="mb-10 max-w-2xl leading-7 text-slate-600">
           Meet the student leaders who help shape the vision, direction, and
-          experience of DeerMUN.
+          experience of Deerwalk MUN.
         </p>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
